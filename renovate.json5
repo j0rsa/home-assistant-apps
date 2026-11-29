@@ -68,6 +68,17 @@
       "matchUpdateTypes": ["minor"],
       "automerge": true
     },
+    // Supply-chain cooldown: hold LiteLLM updates until the release is 6h old,
+    // so a compromised build has time to be yanked before we pick it up.
+    // Version is tracked via PyPI (litellm/Dockerfile) because GHCR exposes no
+    // release timestamps, which would make minimumReleaseAge block forever.
+    {
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["litellm"],
+      "sourceUrl": "https://github.com/BerriAI/litellm",
+      "minimumReleaseAge": "6 hours",
+      "internalChecksFilter": "strict"
+    },
     {
       "matchManagers": ["dockerfile", "custom.regex"],
       "postUpgradeTasks": {
