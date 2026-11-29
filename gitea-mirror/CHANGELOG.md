@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.60.0
+
+- Update upstream from `v3.59.0` to `v3.60.0` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.59.0...v3.60.0))
+- Upstream v3.59.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.59.1))
+- Release files added as a link were downloaded again on every sync** (#596, #598, thanks @zwimer). Forgejo lists such a file with a size of 0, so it never matched the copy on Gitea. Each sync deleted that copy, downloaded the file and uploaded it again, and a failed download left the release without it until a later sync. When the source gives no size, a file with the same name already on the release now counts as mirrored, and the log says "size not given by the source" instead of "0 bytes".
+- All releases / Keep latest snapped back to 10 when cleared** (#595, #598, thanks @zwimer), while the note under the release table said empty means no limit. That box always needs a number. It can now be cleared while typing and goes back to the saved number if left empty. The note says only the other boxes can stay empty, and the empty **Pre-releases** box reads "all" like the others.
+- Upstream v3.59.2 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.59.2))
+- Repository cleanup never checked repositories that came in through your stars while Starred repositories was off** (#600, #602, thanks @zwimer). Such a repository stays marked as starred after an unstar, and with the option off cleanup skipped every one of them, so a deleted source behind one was never found. Cleanup now reads your stars for them and looks up any that are no longer starred: a deleted source counts as gone, an unstar alone does not. With **Starred repositories** on, an unstar still counts as gone.
+- The destination switch on the Repository Cleanup card sits right under the action** and is named after it: **Archive on the destination too** or **Delete from the destination too** (#601, #602, thanks @zwimer). It used to sit below Wait before acting as **Apply to the destination too**, which made it look as if the action only happened with it on. Off, the action still happens, in gitea-mirror's own list only.
+- The Storage page says it counts only your mirrors** (#599, #602, thanks @zwimer), at the size the destination reports for each. **Total stored** read like the whole destination, whose data folder also holds its database, search indexes, wikis and repositories gitea-mirror doesn't manage.
+- Upstream v3.60.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.60.0))
+- Log level** (#603, #604, thanks @zwimer). The server log showed every GitHub request and every release, issue and pull request each sync looked at, so once setup was done it ran to thousands of lines an hour and real problems got buried. `LOG_LEVEL` picks `debug`, `info`, `warn` or `error`. Unset, it is `auto`: everything for the first day after the first account is created, then `info`, which says what happened (syncs, mirrors, releases and files added, cleanup actions, warnings and errors) and leaves the step by step detail to `debug`. It is read when the app starts and never stored, so environment seeding does not apply. See [Logs](https://gitea-mirror.raylabs.io/docs/deployment/#logs).
+- Time and level on every log line.** Lines now start with the time in UTC and `DEBUG`, `INFO`, `WARN` or `ERROR`:
+- Existing installs get a shorter log right after the upgrade.** They are past their first day, so `auto` goes straight to `info`, and the log says so. Set `LOG_LEVEL=debug` to keep the full detail.
+- Levels match what a line says.** Retries, fallbacks, interrupted jobs and repaired migrations are `WARN` now; they were plain lines before. Startup and shutdown steps are `DEBUG`, so a start and stop is 27 lines instead of 50.
+- Log lines have a new start.** If something of yours reads the log and expects lines to begin with the message, it needs updating.
+- The compose files cap Docker's log** for the container at three files of 10 MB. Docker keeps it forever otherwise. If you run your own compose file or `docker run`, the docs have the lines to add.
 ## 3.59.0
 
 - Update upstream from `v3.56.1` to `v3.59.0` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.56.1...v3.59.0))

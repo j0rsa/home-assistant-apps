@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.111.1
+
+- Update upstream from `1.111.0` to `1.111.1` ([compare](https://github.com/BerriAI/litellm/compare/v1.111.0...v1.111.1))
+- Upstream v1.111.1 ([notes](https://github.com/BerriAI/litellm/releases/tag/v1.111.1))
+- Cost tracking and pricing:** Fixed failed requests being recorded as zero-cost rows in spend logs and daily usage (#54608) Also in [1.108.21](https://github.com/BerriAI/litellm/releases/tag/v1.108.21)
 ## 1.111.0
 
 - Update upstream from `1.110.4` to `1.111.0` ([compare](https://github.com/BerriAI/litellm/compare/v1.110.4...v1.111.0))
