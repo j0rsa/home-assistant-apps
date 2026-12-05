@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.11-1
+
+- Fix startup failure "Borg command failed with return code 127": upstream 2.4.11 moved the
+  borg 1 launcher to `/usr/local/libexec/borg-ui/borg` (and added `/opt/borg1-read`), which
+  the app image did not copy
+
 ## 2.4.11
 
 - Update upstream from `2.4.10` to `2.4.11` ([compare](https://github.com/karanhudia/borg-ui/compare/v2.4.10...v2.4.11))

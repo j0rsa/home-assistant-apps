@@ -55,6 +55,12 @@ COPY --from=upstream /usr/local/lib/libpython3.so /usr/local/lib/libpython3.so
 COPY --from=upstream /opt/borg2-venv /opt/borg2-venv
 COPY --from=upstream /usr/bin/rclone /usr/bin/rclone
 
+# Since upstream 2.4.11, /usr/local/bin/borg is a shell wrapper that execs the real
+# borg 1 launcher in /usr/local/libexec/borg-ui (or, in "read-all" mode, runs it
+# through the /opt/borg1-read interpreter). Without these, `borg` exits 127.
+COPY --from=upstream /usr/local/libexec/borg-ui /usr/local/libexec/borg-ui
+COPY --from=upstream /opt/borg1-read /opt/borg1-read
+
 # Copy application and agent wheelhouse
 COPY --from=upstream /app /app
 COPY --from=upstream /opt/borg-ui /opt/borg-ui
