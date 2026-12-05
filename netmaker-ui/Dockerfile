@@ -9,8 +9,11 @@ RUN apk add --no-cache nginx
 
 COPY --from=upstream /usr/share/nginx/html /usr/share/nginx/html
 
+# Smoke test: fail the build if the copied web root has no index page.
 COPY run.sh /
-RUN chmod a+x /run.sh
+RUN chmod a+x /run.sh && \
+    test -s /usr/share/nginx/html/index.html && \
+    nginx -v
 
 CMD ["/run.sh"]
 
