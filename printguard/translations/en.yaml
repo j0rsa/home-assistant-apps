@@ -1,0 +1,34 @@
+---
+configuration:
+  log_level:
+    name: Log level
+    description: >-
+      PrintGuard log verbosity (LOG_LEVEL). Use DEBUG only while troubleshooting.
+  allowed_origins:
+    name: Allowed origins
+    description: >-
+      Extra addresses you open Home Assistant or PrintGuard at (PRINTGUARD_ORIGINS),
+      each with its scheme, for example https://ha.example.com. Needed for custom
+      domains and Home Assistant Cloud URLs; IP addresses, homeassistant.local and
+      other .local/.lan names work without an entry.
+  plugins_enabled:
+    name: Enable plugins
+    description: >-
+      Allow PrintGuard plugins to run. When off, PrintGuard starts with all plugins
+      disabled (PRINTGUARD_PLUGINS=off), which also recovers from a plugin that
+      locks you out.
+  usb_camera_discovery:
+    name: USB camera discovery
+    description: >-
+      Auto-register USB cameras passed into the container (PRINTGUARD_CAMERAS=auto).
+      This app does not map any devices, so leave it off for network (RTSP) cameras.
+network:
+  8000/tcp: >-
+    Direct PrintGuard web interface. It has NO login: leave disabled and use the
+    sidebar panel (Ingress) unless the network is fully trusted.
+  8554/tcp: >-
+    Optional RTSP input for cameras that push a stream. Unauthenticated publishing;
+    not needed to pull an existing RTSP camera.
+  1935/tcp: >-
+    Optional RTMP input for cameras that push a stream. Unauthenticated publishing;
+    not needed to pull an existing RTSP camera.

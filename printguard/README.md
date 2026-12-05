@@ -1,0 +1,29 @@
+# PrintGuard
+
+Local AI-powered 3D print failure detection for Home Assistant.
+
+![Supports aarch64 Architecture][aarch64-shield]
+![Supports amd64 Architecture][amd64-shield]
+
+[PrintGuard](https://github.com/oliverbravery/PrintGuard) watches your printer's camera
+and raises an alert when a print starts failing (spaghetti, detached parts, blobs). The
+model runs locally on the CPU; nothing leaves your network.
+
+This app runs the official, unmodified upstream PrintGuard image, pinned by version and
+digest. It opens in the Home Assistant sidebar through Ingress, publishes its sensors and
+a **Detection** switch through MQTT Discovery, and keeps its configuration in the app's
+`/data` folder, which is included in backups.
+
+- Works with any RTSP camera, including one already used by a Generic Camera
+- Camera-only monitors: Home Assistant stays the only thing that controls the printer
+- No published ports by default (PrintGuard has no login of its own)
+
+See the **Documentation** tab (DOCS.md) for setup, recommended settings, example
+automations for pausing a Bambu Lab printer, and security notes.
+
+Upstream licences: PrintGuard `GPL-2.0-only`; Light/Standard model weights
+`AGPL-3.0-only` with a self-hosting exception. Source:
+<https://github.com/oliverbravery/PrintGuard>.
+
+[aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
+[amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg

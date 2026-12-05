@@ -124,6 +124,15 @@ Local Wyoming STT app using Whisper accelerated by Hailo on Raspberry Pi 5.
 
 **Architectures:** `aarch64`
 
+#### [PrintGuard](/apps/printguard/)
+Local AI-powered 3D print failure detection for your printer camera.
+- Detects spaghetti, detached prints and blobs on the CPU, no cloud
+- Works with existing RTSP cameras; camera-only monitors
+- MQTT Discovery entities for Home Assistant automations
+- Opens via HA ingress; no ports published by default
+
+**Architectures:** `aarch64` `amd64`
+
 ---
 
 ### 🌐 Networking & Proxy
