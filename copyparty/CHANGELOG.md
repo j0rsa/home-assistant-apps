@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.20.29
+
+- Update upstream from `1.20.28` to `1.20.29` ([compare](https://github.com/9001/copyparty/compare/v1.20.28...v1.20.29))
+- alpine 3.25 ([notes](https://github.com/9001/copyparty/releases/tag/v1.20.29))
+- #1721 vc-exit now returns 112
+- #1718 markdown-editor crash
+- docker: alpine 3.25
+- I've very little time for copyparty at the moment, definitely until 2027-03, maybe longer. Fixing vulnerabilities and severe bugs in a timely manner is still target, but right now not much else
+- Никита, your email server is rejecting all replies as spam. You sent the report to the wrong project; copyparty is posix-correct and the fault (if any) must obviously be fixed in the other programs you mentioned, as it is exactly their job to handle this. Cannot be mitigated by programs like copyparty, as that would give incorrect output
 ## 1.20.28
 
 - Update upstream from `1.20.27` to `1.20.28` ([compare](https://github.com/9001/copyparty/compare/v1.20.27...v1.20.28))
