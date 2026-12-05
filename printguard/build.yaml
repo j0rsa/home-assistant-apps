@@ -1,0 +1,2 @@
+---
+# No build_from: the Dockerfile builds directly on the pinned upstream image.

@@ -39,6 +39,11 @@ Local Whisper STT over Wyoming using Hailo acceleration on Raspberry Pi 5.
 
 **Version:** 0.0.2 | **Architectures:** `aarch64`
 
+### [PrintGuard](/apps/printguard/)
+Local AI-powered 3D print failure detection with MQTT Discovery for Home Assistant automations.
+
+**Version:** 3.1.0 | **Architectures:** `amd64`, `aarch64`
+
 ---
 
 ## 🌐 Networking & Proxy
