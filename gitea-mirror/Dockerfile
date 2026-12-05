@@ -42,9 +42,14 @@ RUN apt-get update && \
 # This ensures PATH is available to all processes, including exec'd scripts
 ENV PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
-# Copy run script
+# Copy run script. Smoke test: fail the build if bun or the copied app files that
+# the upstream entrypoint runs are missing.
 COPY run.sh /app/ha-run.sh
-RUN chmod +x /app/ha-run.sh
+RUN chmod +x /app/ha-run.sh && \
+    bun --version && \
+    test -x /app/docker-entrypoint.sh && \
+    test -f /app/dist/server/entry.mjs && \
+    test -d /app/node_modules
 
 WORKDIR /app
 

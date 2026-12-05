@@ -22,7 +22,9 @@ RUN apt-get update && \
 # Copy RustFS binary + upstream entrypoint (credential checks / volume init).
 COPY --from=upstream /usr/bin/rustfs /usr/bin/rustfs
 COPY --from=upstream /entrypoint.sh /entrypoint.sh
-RUN chmod a+x /usr/bin/rustfs /entrypoint.sh
+# Smoke test: the binary must run on this base (e.g. glibc version).
+RUN chmod a+x /usr/bin/rustfs /entrypoint.sh && \
+    rustfs --version >/dev/null
 
 COPY run.sh /
 RUN chmod a+x /run.sh

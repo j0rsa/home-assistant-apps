@@ -8,7 +8,9 @@ FROM ${BUILD_FROM}
 RUN apk add --no-cache curl
 
 COPY --from=upstream /root/netmaker /usr/local/bin/netmaker
-RUN chmod +x /usr/local/bin/netmaker
+# Smoke test: the binary must start on this base (netmaker has no --version; -h exits 0).
+RUN chmod +x /usr/local/bin/netmaker && \
+    netmaker -h >/dev/null 2>&1
 
 COPY run.sh /
 RUN chmod a+x /run.sh

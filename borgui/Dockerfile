@@ -44,29 +44,21 @@ RUN apt-get update && \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy Python 3.12 interpreter, stdlib, and all site-packages from upstream
-COPY --from=upstream /usr/local/bin /usr/local/bin
-COPY --from=upstream /usr/local/lib/python3.12 /usr/local/lib/python3.12
-COPY --from=upstream /usr/local/lib/libpython3.12.so.1.0 /usr/local/lib/libpython3.12.so.1.0
-COPY --from=upstream /usr/local/lib/libpython3.12.so /usr/local/lib/libpython3.12.so
-COPY --from=upstream /usr/local/lib/libpython3.so /usr/local/lib/libpython3.so
-
-# Copy borg2 venv and rclone
-COPY --from=upstream /opt/borg2-venv /opt/borg2-venv
+# Copy whole upstream trees rather than individual paths, so files upstream moves or
+# adds inside them come along (2.4.11 moved the borg 1 launcher to
+# /usr/local/libexec/borg-ui and added /opt/borg1-read, which per-path copies missed).
+# The HA base image keeps nothing in /usr/local (only empty standard dirs) or /opt.
+# /usr/local: Python 3.12 + site-packages (borg 1, app deps) and the borg wrappers.
+# /opt: borg2-venv, borg1-read and the borg-ui agent wheelhouse.
+COPY --from=upstream /usr/local /usr/local
+COPY --from=upstream /opt /opt
 COPY --from=upstream /usr/bin/rclone /usr/bin/rclone
-
-# Since upstream 2.4.11, /usr/local/bin/borg is a shell wrapper that execs the real
-# borg 1 launcher in /usr/local/libexec/borg-ui (or, in "read-all" mode, runs it
-# through the /opt/borg1-read interpreter). Without these, `borg` exits 127.
-COPY --from=upstream /usr/local/libexec/borg-ui /usr/local/libexec/borg-ui
-COPY --from=upstream /opt/borg1-read /opt/borg1-read
-
-# Copy application and agent wheelhouse
 COPY --from=upstream /app /app
-COPY --from=upstream /opt/borg-ui /opt/borg-ui
 COPY --from=upstream /entrypoint.sh /entrypoint.sh
 
-# Register the shared Python library and set up borg user, groups, directories
+# Register the shared Python library and set up borg user, groups, directories.
+# Ends with a smoke test that fails the build if the copied upstream tools no longer
+# run here: importing app.core.borg runs the same borg check the app does at startup.
 RUN ldconfig && \
     mkdir -p \
         /data /data/ssh_keys /data/borg_keys /data/logs /data/config \
@@ -82,7 +74,9 @@ RUN ldconfig && \
     chown -R borg:borg /app /data /backups /var/log/borg /etc/borg /home/borg && \
     chmod -R 755 /app /data /backups /var/log/borg /etc/borg && \
     chmod 700 /home/borg/.ssh /home/borg/.cache/borg && \
-    python3 -c "from cryptography.fernet import Fernet; import sqlite3; import hashlib"
+    python3 -c "from cryptography.fernet import Fernet; import sqlite3; import hashlib" && \
+    borg --version && borg2 --version && rclone version >/dev/null && \
+    cd /app && PYTHONPATH=/app DATA_DIR=/data python3 -c "from app.core.borg import borg"
 
 ENV PYTHONPATH=/app
 ENV DATA_DIR=/data
