@@ -26,9 +26,20 @@ class MatrixGenerator:
         print(f"Changed files: {changed_files}")
         changed_directories = set()
         for file in changed_files:
-            directory_name = os.path.dirname(file)
-            changed_directories.add(directory_name)
+            # The Supervisor reads README/DOCS/CHANGELOG and icon/logo from the app's top
+            # folder in the repository, not from the image, so changing only those
+            # doesn't need a rebuild. Nested files (e.g. copied www/ assets) still count.
+            if file.count('/') == 1 and file.endswith(self.NON_IMAGE_SUFFIXES):
+                continue
+            # Attribute every change to the app's top-level folder (where config.yaml
+            # lives). Using the file's own folder missed nested changes such as
+            # course-watch/www/... or a package inside wyoming-hailo-whisper/.
+            if '/' not in file:
+                continue  # repository root files belong to no app
+            changed_directories.add(file.split('/', 1)[0])
         return list(changed_directories)
+
+    NON_IMAGE_SUFFIXES = ('.md', '.png')
 
     def __find_module_architectures(self) -> dict:
         result = {}
