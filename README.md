@@ -75,7 +75,7 @@ All the apps in this repository are maintained by one person. I check every upst
 
 **Like these apps?** Give the repository a ⭐ (top right of this page). It takes a second and helps other Home Assistant users find them.
 
-**Like them a lot?** Buy me a coffee and keep the updates coming:
+**Like them a lot?** I would appreciate it if you could buy me a coffee. It would help keep the updates coming.
 
 <a href="https://www.buymeacoffee.com/j0rsa" target="_blank"><img src="https://buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: 41px !important;width: 174px !important;box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;" ></a>
 [![Donate with PayPal](https://www.paypalobjects.com/en_US/DK/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=H337RKJSC4YG4&source=url)
