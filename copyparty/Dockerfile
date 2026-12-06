@@ -21,8 +21,12 @@ RUN apk add --no-cache \
 
 COPY --from=upstream /usr/lib/python3.14/site-packages /usr/lib/python3.14/site-packages
 
+# Smoke test: fail the build if the copied package does not run on this Python
+# (e.g. upstream moves to a newer Python than the HA base image ships).
 COPY run.sh /
-RUN chmod a+x /run.sh
+RUN chmod a+x /run.sh && \
+    HOME=/tmp python3 -m copyparty --version >/dev/null && \
+    rm -rf /tmp/.config
 
 CMD ["/run.sh"]
 

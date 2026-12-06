@@ -15,10 +15,12 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 WORKDIR /app
-COPY --from=upstream /app/vk-turn-proxy /app/vk-turn-proxy
-COPY --from=upstream /app/docker-entrypoint.sh /app/docker-entrypoint.sh
+# Whole upstream /app (vk-turn-proxy + docker-entrypoint.sh), so new files come along.
+COPY --from=upstream /app /app
 COPY run.sh /run.sh
-RUN chmod +x /app/docker-entrypoint.sh /app/vk-turn-proxy /run.sh
+# Smoke test: the binary must start on this base (no --version flag; -h exits 0).
+RUN chmod +x /app/docker-entrypoint.sh /app/vk-turn-proxy /run.sh && \
+    /app/vk-turn-proxy -h >/dev/null 2>&1
 
 EXPOSE 56000/udp
 
