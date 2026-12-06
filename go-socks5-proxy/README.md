@@ -104,3 +104,9 @@ For socks5-server documentation, see the [upstream repository](https://github.co
 
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
+
+---
+
+⭐ **Like this app?** [Star the repository on GitHub](https://github.com/j0rsa/home-assistant-apps) so other Home Assistant users can find it.
+
+☕ **Like it a lot?** [Buy me a coffee](https://www.buymeacoffee.com/j0rsa).

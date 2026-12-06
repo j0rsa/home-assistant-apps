@@ -26,9 +26,16 @@ class MatrixGenerator:
         print(f"Changed files: {changed_files}")
         changed_directories = set()
         for file in changed_files:
+            # The Supervisor reads README/DOCS/CHANGELOG and icon/logo from the app's top
+            # folder in the repository, not from the image, so changing only those
+            # doesn't need a rebuild. Nested files (e.g. copied www/ assets) still count.
+            if file.count('/') == 1 and file.endswith(self.NON_IMAGE_SUFFIXES):
+                continue
             directory_name = os.path.dirname(file)
             changed_directories.add(directory_name)
         return list(changed_directories)
+
+    NON_IMAGE_SUFFIXES = ('.md', '.png')
 
     def __find_module_architectures(self) -> dict:
         result = {}

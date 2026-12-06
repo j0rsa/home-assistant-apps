@@ -1,5 +1,8 @@
 # Home Assistant Apps: J0rsa
 
+[![GitHub stars](https://img.shields.io/github/stars/j0rsa/home-assistant-apps?style=social)](https://github.com/j0rsa/home-assistant-apps/stargazers)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-j0rsa-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/j0rsa)
+
 > **Note:** As of [Home Assistant 2026.2](https://www.home-assistant.io/blog/2026/02/04/release-20262/), add-ons are now called "apps." You may still see the old terminology in some places.
 
 ## About
@@ -64,4 +67,13 @@ How often each app's image is pulled from GHCR (installs and updates), refreshed
 
 [![Star History Chart](https://api.star-history.com/svg?repos=j0rsa/home-assistant-apps&type=Date)](https://star-history.com/#j0rsa/home-assistant-apps&Date)
 
+-----
+
+## ⭐ Support the project
+
+**Like these apps?** Give the repository a ⭐ (top right of this page). It takes a second and helps other Home Assistant users find them.
+
+**Like them a lot?** Buy me a coffee and keep the updates coming:
+
 <a href="https://www.buymeacoffee.com/j0rsa" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: 41px !important;width: 174px !important;box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;" ></a>
+[![Donate with PayPal](https://www.paypalobjects.com/en_US/DK/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=H337RKJSC4YG4&source=url)

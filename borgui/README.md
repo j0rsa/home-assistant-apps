@@ -40,3 +40,9 @@ App state (database, SSH keys, Borg keyfiles) is stored under the app's private 
 
 - Upstream project: [https://borgui.com](https://borgui.com)
 - App repository: [https://github.com/j0rsa/home-assistant-apps](https://github.com/j0rsa/home-assistant-apps)
+
+---
+
+⭐ **Like this app?** [Star the repository on GitHub](https://github.com/j0rsa/home-assistant-apps) so other Home Assistant users can find it.
+
+☕ **Like it a lot?** [Buy me a coffee](https://www.buymeacoffee.com/j0rsa).

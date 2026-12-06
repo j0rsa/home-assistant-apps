@@ -134,6 +134,8 @@ Have an idea for a new app? We welcome suggestions!
 3. Provide details about the software and use case
 4. Consider contributing if you have development skills
 
+{% include support.html %}
+
 ---
 
 [← Back to Home](/) | [Installation Guide →](/installation/)

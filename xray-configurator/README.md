@@ -131,3 +131,9 @@ For issues and feature requests, please visit the [GitHub repository](https://gi
 ---
 
 **Note**: This tool generates Xray configurations compatible with the latest Xray-core versions. Always test your configurations before using them in production environments.
+
+---
+
+⭐ **Like this app?** [Star the repository on GitHub](https://github.com/j0rsa/home-assistant-apps) so other Home Assistant users can find it.
+
+☕ **Like it a lot?** [Buy me a coffee](https://www.buymeacoffee.com/j0rsa).

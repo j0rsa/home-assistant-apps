@@ -68,3 +68,9 @@ All settings (credentials, mirror behavior, scheduling, auth) can be configured 
 - **Backups**: If you want application data included in app backups, set `data_dir` to `/data/gitea-mirror/` instead of the default `/share/gitea-mirror/`.
 - **Configuration**: Most settings can be managed through the web UI. Configure `data_dir`, `better_auth_url`, and `trusted_origins` in the app options if needed.
 - **Port access**: If you can't access the web UI, verify that port `4321` is exposed in the app configuration and not blocked by your firewall.
+
+---
+
+⭐ **Like this app?** [Star the repository on GitHub](https://github.com/j0rsa/home-assistant-apps) so other Home Assistant users can find it.
+
+☕ **Like it a lot?** [Buy me a coffee](https://www.buymeacoffee.com/j0rsa).

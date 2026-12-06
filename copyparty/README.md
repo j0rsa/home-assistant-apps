@@ -38,3 +38,9 @@ Advanced: place extra `*.conf` files in the app config folder (`/config` in the 
 
 - Web UI: `http://homeassistant.local:3923/`
 - Paths: `/app-config`, `/app-configs`, `/homeassistant`, `/share`, `/backup`, `/media`, `/ssl` (read-only)
+
+---
+
+⭐ **Like this app?** [Star the repository on GitHub](https://github.com/j0rsa/home-assistant-apps) so other Home Assistant users can find it.
+
+☕ **Like it a lot?** [Buy me a coffee](https://www.buymeacoffee.com/j0rsa).

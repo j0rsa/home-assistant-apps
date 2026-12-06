@@ -52,3 +52,9 @@ SNI Socket Proxy routes HTTP and HTTPS traffic through a SOCKS5 proxy based on h
 - This app requires ports 80 and 443 to be available
 - The SOCKS5 proxy must be accessible from the app container's network
 - All HTTP and HTTPS traffic matching the hostname pattern will be routed through the SOCKS5 proxy
+
+---
+
+⭐ **Like this app?** [Star the repository on GitHub](https://github.com/j0rsa/home-assistant-apps) so other Home Assistant users can find it.
+
+☕ **Like it a lot?** [Buy me a coffee](https://www.buymeacoffee.com/j0rsa).

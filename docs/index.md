@@ -267,11 +267,7 @@ Contributions are welcome! Feel free to:
 - [Home Assistant Documentation](https://www.home-assistant.io/addons/)
 - [Community Forum](https://community.home-assistant.io/)
 
-## ☕ Support
-
-If you find these apps useful, consider supporting the development:
-
-<a href="https://www.buymeacoffee.com/j0rsa" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: 41px !important;width: 174px !important;box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;" ></a>
+{% include support.html %}
 
 ---
 

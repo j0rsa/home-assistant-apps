@@ -51,3 +51,9 @@ Leave disabled for the default UDP/WireGuard-style mode.
 
 - Repository: <https://github.com/cacggghp/vk-turn-proxy>
 - Container image: <https://github.com/cacggghp/vk-turn-proxy/pkgs/container/vk-turn-proxy>
+
+---
+
+⭐ **Like this app?** [Star the repository on GitHub](https://github.com/j0rsa/home-assistant-apps) so other Home Assistant users can find it.
+
+☕ **Like it a lot?** [Buy me a coffee](https://www.buymeacoffee.com/j0rsa).

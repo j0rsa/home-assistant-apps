@@ -91,3 +91,9 @@ Configured language:
 
 - <https://github.com/mpeex/wyoming-hailo-whisper>
 - <https://community.hailo.ai/t/whisper-home-assistant-integration/15535>
+
+---
+
+⭐ **Like this app?** [Star the repository on GitHub](https://github.com/j0rsa/home-assistant-apps) so other Home Assistant users can find it.
+
+☕ **Like it a lot?** [Buy me a coffee](https://www.buymeacoffee.com/j0rsa).

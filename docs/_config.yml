@@ -41,6 +41,12 @@ defaults:
       path: ""
     values:
       layout: default
+  # App pages get the "Support the project" footer (_layouts/app.html).
+  - scope:
+      path: ""
+      type: apps
+    values:
+      layout: app
   - scope:
       path: "google*.html"
     values:

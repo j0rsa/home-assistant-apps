@@ -41,3 +41,9 @@ mc alias set rustfs http://homeassistant.local:9000 <access_key> <secret_key>
 mc mb rustfs/mybucket
 mc ls rustfs
 ```
+
+---
+
+⭐ **Like this app?** [Star the repository on GitHub](https://github.com/j0rsa/home-assistant-apps) so other Home Assistant users can find it.
+
+☕ **Like it a lot?** [Buy me a coffee](https://www.buymeacoffee.com/j0rsa).
