@@ -7,7 +7,7 @@
 </style>
 <rect class="bg" width="836" height="722" rx="6"/>
 <text class="fg h" x="16" y="26" font-size="15">App downloads (GHCR image pulls)</text>
-<text class="muted num" x="820" y="26">updated 2026-12-07</text>
+<text class="muted num" x="820" y="26">updated 2026-12-08</text>
 <text class="muted" x="16" y="74">App</text>
 <text class="muted" x="196" y="74">last 30 days</text>
 <text class="muted" x="700" y="74">daily, 60d</text>
@@ -33,32 +33,32 @@
 <text class="fg num" x="582" y="101.0">36*</text>
 <text class="fg num" x="634" y="101.0">2</text>
 <text class="muted num" x="686" y="101.0">127</text>
-<polyline class="spark s0" points="700.0,95.7 717.1,90.0 734.3,104.0 751.4,104.0 768.6,99.9 785.7,90.0 802.9,104.0 820.0,104.0"/>
-<polyline class="spark s1" points="700.0,93.2 717.1,104.0 734.3,104.0 751.4,104.0 768.6,103.4 785.7,104.0 802.9,104.0 820.0,104.0"/>
+<polyline class="spark s0" points="700.0,95.7 715.0,90.0 730.0,104.0 745.0,104.0 760.0,99.9 775.0,90.0 790.0,104.0 805.0,104.0 820.0,104.0"/>
+<polyline class="spark s1" points="700.0,93.2 715.0,104.0 730.0,104.0 745.0,104.0 760.0,103.4 775.0,104.0 790.0,104.0 805.0,104.0 820.0,104.0"/>
 <line class="grid" x1="16" x2="820" y1="110" y2="110" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="127.0">Gitea Mirror</text>
 <rect class="a0" x="196.0" y="117" width="47.9" height="12"/>
 <rect class="a1" x="243.9" y="117" width="53.4" height="12"/>
 <text class="fg num" x="412" y="127.0">52*</text>
-<text class="fg num" x="464" y="127.0">26</text>
+<text class="fg num" x="464" y="127.0">13</text>
 <text class="muted num" x="516" y="127.0">85</text>
 <text class="fg num" x="582" y="127.0">58*</text>
-<text class="fg num" x="634" y="127.0">32</text>
+<text class="fg num" x="634" y="127.0">19</text>
 <text class="muted num" x="686" y="127.0">91</text>
-<polyline class="spark s0" points="700.0,120.4 717.1,120.4 734.3,120.4 751.4,130.0 768.6,130.0 785.7,130.0 802.9,120.4 820.0,130.0"/>
-<polyline class="spark s1" points="700.0,120.4 717.1,120.4 734.3,120.4 751.4,130.0 768.6,130.0 785.7,130.0 802.9,116.0 820.0,130.0"/>
+<polyline class="spark s0" points="700.0,120.4 715.0,120.4 730.0,120.4 745.0,130.0 760.0,130.0 775.0,130.0 790.0,120.4 805.0,130.0 820.0,130.0"/>
+<polyline class="spark s1" points="700.0,120.4 715.0,120.4 730.0,120.4 745.0,130.0 760.0,130.0 775.0,130.0 790.0,116.0 805.0,130.0 820.0,130.0"/>
 <line class="grid" x1="16" x2="820" y1="136" y2="136" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="153.0">BorgUI</text>
 <rect class="a0" x="196.0" y="143" width="23.9" height="12"/>
-<rect class="a1" x="219.9" y="143" width="40.5" height="12"/>
+<rect class="a1" x="219.9" y="143" width="44.2" height="12"/>
 <text class="fg num" x="412" y="153.0">26*</text>
 <text class="fg num" x="464" y="153.0">13</text>
 <text class="muted num" x="516" y="153.0">37</text>
-<text class="fg num" x="582" y="153.0">44*</text>
+<text class="fg num" x="582" y="153.0">48*</text>
 <text class="fg num" x="634" y="153.0">31</text>
-<text class="muted num" x="686" y="153.0">59</text>
-<polyline class="spark s0" points="700.0,156.0 717.1,145.3 734.3,156.0 751.4,156.0 768.6,156.0 785.7,156.0 802.9,145.3 820.0,156.0"/>
-<polyline class="spark s1" points="700.0,156.0 717.1,145.3 734.3,152.7 751.4,156.0 768.6,156.0 785.7,151.1 802.9,142.0 820.0,152.7"/>
+<text class="muted num" x="686" y="153.0">63</text>
+<polyline class="spark s0" points="700.0,156.0 715.0,145.3 730.0,156.0 745.0,156.0 760.0,156.0 775.0,156.0 790.0,145.3 805.0,156.0 820.0,156.0"/>
+<polyline class="spark s1" points="700.0,156.0 715.0,145.3 730.0,152.7 745.0,156.0 760.0,156.0 775.0,151.1 790.0,142.0 805.0,152.7 820.0,152.7"/>
 <line class="grid" x1="16" x2="820" y1="162" y2="162" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="179.0">Copyparty</text>
 <rect class="a0" x="196.0" y="169" width="25.8" height="12"/>
@@ -69,8 +69,8 @@
 <text class="fg num" x="582" y="179.0">17*</text>
 <text class="fg num" x="634" y="179.0">17</text>
 <text class="muted num" x="686" y="179.0">60</text>
-<polyline class="spark s0" points="700.0,182.0 717.1,182.0 734.3,182.0 751.4,182.0 768.6,182.0 785.7,174.2 802.9,168.0 820.0,182.0"/>
-<polyline class="spark s1" points="700.0,182.0 717.1,182.0 734.3,182.0 751.4,182.0 768.6,182.0 785.7,182.0 802.9,168.8 820.0,182.0"/>
+<polyline class="spark s0" points="700.0,182.0 715.0,182.0 730.0,182.0 745.0,182.0 760.0,182.0 775.0,174.2 790.0,168.0 805.0,182.0 820.0,182.0"/>
+<polyline class="spark s1" points="700.0,182.0 715.0,182.0 730.0,182.0 745.0,182.0 760.0,182.0 775.0,182.0 790.0,168.8 805.0,182.0 820.0,182.0"/>
 <line class="grid" x1="16" x2="820" y1="188" y2="188" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="205.0">Netmaker Controller</text>
 <rect class="a0" x="196.0" y="195" width="16.6" height="12"/>
@@ -81,88 +81,88 @@
 <text class="fg num" x="582" y="205.0">27*</text>
 <text class="fg num" x="634" y="205.0">27</text>
 <text class="muted num" x="686" y="205.0">32</text>
-<polyline class="spark s0" points="700.0,208.0 717.1,208.0 734.3,208.0 751.4,208.0 768.6,208.0 785.7,204.7 802.9,199.3 820.0,208.0"/>
-<polyline class="spark s1" points="700.0,208.0 717.1,208.0 734.3,208.0 751.4,208.0 768.6,208.0 785.7,204.0 802.9,194.0 820.0,208.0"/>
+<polyline class="spark s0" points="700.0,208.0 715.0,208.0 730.0,208.0 745.0,208.0 760.0,208.0 775.0,204.7 790.0,199.3 805.0,208.0 820.0,208.0"/>
+<polyline class="spark s1" points="700.0,208.0 715.0,208.0 730.0,208.0 745.0,208.0 760.0,208.0 775.0,204.0 790.0,194.0 805.0,208.0 820.0,208.0"/>
 <line class="grid" x1="16" x2="820" y1="214" y2="214" stroke-opacity="0.5"/>
-<text class="fg" x="16" y="231.0">VK TURN Proxy</text>
-<rect class="a0" x="196.0" y="221" width="17.5" height="12"/>
-<rect class="a1" x="213.5" y="221" width="21.2" height="12"/>
-<text class="fg num" x="412" y="231.0">19*</text>
-<text class="fg num" x="464" y="231.0">19</text>
-<text class="muted num" x="516" y="231.0">20</text>
-<text class="fg num" x="582" y="231.0">23*</text>
-<text class="fg num" x="634" y="231.0">23</text>
-<text class="muted num" x="686" y="231.0">24</text>
-<polyline class="spark s0" points="700.0,234.0 717.1,234.0 734.3,234.0 751.4,234.0 768.6,234.0 785.7,229.1 802.9,223.3 820.0,234.0"/>
-<polyline class="spark s1" points="700.0,234.0 717.1,234.0 734.3,234.0 751.4,234.0 768.6,234.0 785.7,229.1 802.9,220.0 820.0,234.0"/>
+<text class="fg" x="16" y="231.0">Xray</text>
+<rect class="a0" x="196.0" y="221" width="27.6" height="12"/>
+<rect class="a1" x="223.6" y="221" width="12.0" height="12"/>
+<text class="fg num" x="412" y="231.0">30*</text>
+<text class="fg num" x="464" y="231.0">15</text>
+<text class="muted num" x="516" y="231.0">54</text>
+<text class="fg num" x="582" y="231.0">13*</text>
+<text class="fg num" x="634" y="231.0">9</text>
+<text class="muted num" x="686" y="231.0">27</text>
+<polyline class="spark s0" points="700.0,227.0 715.0,220.0 730.0,234.0 745.0,227.0 760.0,234.0 775.0,227.0 790.0,234.0 805.0,234.0 820.0,227.0"/>
+<polyline class="spark s1" points="700.0,228.4 715.0,234.0 730.0,234.0 745.0,234.0 760.0,234.0 775.0,234.0 790.0,234.0 805.0,234.0 820.0,221.4"/>
 <line class="grid" x1="16" x2="820" y1="240" y2="240" stroke-opacity="0.5"/>
-<text class="fg" x="16" y="257.0">Netmaker Dashboard UI</text>
-<rect class="a0" x="196.0" y="247" width="16.6" height="12"/>
-<rect class="a1" x="212.6" y="247" width="17.5" height="12"/>
-<text class="fg num" x="412" y="257.0">18*</text>
-<text class="fg num" x="464" y="257.0">18</text>
-<text class="muted num" x="516" y="257.0">19</text>
-<text class="fg num" x="582" y="257.0">19*</text>
-<text class="fg num" x="634" y="257.0">19</text>
+<text class="fg" x="16" y="257.0">VK TURN Proxy</text>
+<rect class="a0" x="196.0" y="247" width="17.5" height="12"/>
+<rect class="a1" x="213.5" y="247" width="21.2" height="12"/>
+<text class="fg num" x="412" y="257.0">19*</text>
+<text class="fg num" x="464" y="257.0">19</text>
+<text class="muted num" x="516" y="257.0">20</text>
+<text class="fg num" x="582" y="257.0">23*</text>
+<text class="fg num" x="634" y="257.0">23</text>
 <text class="muted num" x="686" y="257.0">24</text>
-<polyline class="spark s0" points="700.0,260.0 717.1,260.0 734.3,260.0 751.4,260.0 768.6,260.0 785.7,256.3 802.9,250.4 820.0,260.0"/>
-<polyline class="spark s1" points="700.0,260.0 717.1,260.0 734.3,260.0 751.4,260.0 768.6,260.0 785.7,260.0 802.9,246.0 820.0,260.0"/>
+<polyline class="spark s0" points="700.0,260.0 715.0,260.0 730.0,260.0 745.0,260.0 760.0,260.0 775.0,255.1 790.0,249.3 805.0,260.0 820.0,260.0"/>
+<polyline class="spark s1" points="700.0,260.0 715.0,260.0 730.0,260.0 745.0,260.0 760.0,260.0 775.0,255.1 790.0,246.0 805.0,260.0 820.0,260.0"/>
 <line class="grid" x1="16" x2="820" y1="266" y2="266" stroke-opacity="0.5"/>
-<text class="fg" x="16" y="283.0">Open WebUI</text>
-<rect class="a0" x="196.0" y="273" width="14.7" height="12"/>
-<rect class="a1" x="210.7" y="273" width="18.4" height="12"/>
-<text class="fg num" x="412" y="283.0">16*</text>
-<text class="fg num" x="464" y="283.0">2</text>
-<text class="muted num" x="516" y="283.0">48</text>
-<text class="fg num" x="582" y="283.0">20*</text>
-<text class="fg num" x="634" y="283.0">2</text>
-<text class="muted num" x="686" y="283.0">49</text>
-<polyline class="spark s0" points="700.0,279.0 717.1,282.1 734.3,286.0 751.4,286.0 768.6,284.4 785.7,286.0 802.9,286.0 820.0,286.0"/>
-<polyline class="spark s1" points="700.0,286.0 717.1,272.0 734.3,286.0 751.4,286.0 768.6,284.4 785.7,286.0 802.9,286.0 820.0,286.0"/>
+<text class="fg" x="16" y="283.0">Netmaker Dashboard UI</text>
+<rect class="a0" x="196.0" y="273" width="16.6" height="12"/>
+<rect class="a1" x="212.6" y="273" width="17.5" height="12"/>
+<text class="fg num" x="412" y="283.0">18*</text>
+<text class="fg num" x="464" y="283.0">18</text>
+<text class="muted num" x="516" y="283.0">19</text>
+<text class="fg num" x="582" y="283.0">19*</text>
+<text class="fg num" x="634" y="283.0">19</text>
+<text class="muted num" x="686" y="283.0">24</text>
+<polyline class="spark s0" points="700.0,286.0 715.0,286.0 730.0,286.0 745.0,286.0 760.0,286.0 775.0,282.3 790.0,276.4 805.0,286.0 820.0,286.0"/>
+<polyline class="spark s1" points="700.0,286.0 715.0,286.0 730.0,286.0 745.0,286.0 760.0,286.0 775.0,286.0 790.0,272.0 805.0,286.0 820.0,286.0"/>
 <line class="grid" x1="16" x2="820" y1="292" y2="292" stroke-opacity="0.5"/>
-<text class="fg" x="16" y="309.0">Xray Configurator</text>
-<rect class="a0" x="196.0" y="299" width="23.0" height="12"/>
-<rect class="a1" x="219.0" y="299" width="4.6" height="12"/>
-<text class="fg num" x="412" y="309.0">25*</text>
-<text class="fg num" x="464" y="309.0">10</text>
-<text class="muted num" x="516" y="309.0">49</text>
-<text class="fg num" x="582" y="309.0">5*</text>
-<text class="fg num" x="634" y="309.0">5</text>
-<text class="muted num" x="686" y="309.0">10</text>
-<polyline class="spark s0" points="700.0,305.0 717.1,298.0 734.3,312.0 751.4,305.0 768.6,312.0 785.7,305.0 802.9,312.0 820.0,312.0"/>
-<polyline class="spark s1" points="700.0,312.0 717.1,312.0 734.3,312.0 751.4,312.0 768.6,312.0 785.7,305.0 802.9,312.0 820.0,312.0"/>
+<text class="fg" x="16" y="309.0">Open WebUI</text>
+<rect class="a0" x="196.0" y="299" width="14.7" height="12"/>
+<rect class="a1" x="210.7" y="299" width="18.4" height="12"/>
+<text class="fg num" x="412" y="309.0">16*</text>
+<text class="fg num" x="464" y="309.0">2</text>
+<text class="muted num" x="516" y="309.0">48</text>
+<text class="fg num" x="582" y="309.0">20*</text>
+<text class="fg num" x="634" y="309.0">2</text>
+<text class="muted num" x="686" y="309.0">49</text>
+<polyline class="spark s0" points="700.0,305.0 715.0,308.1 730.0,312.0 745.0,312.0 760.0,310.4 775.0,312.0 790.0,312.0 805.0,312.0 820.0,312.0"/>
+<polyline class="spark s1" points="700.0,312.0 715.0,298.0 730.0,312.0 745.0,312.0 760.0,310.4 775.0,312.0 790.0,312.0 805.0,312.0 820.0,312.0"/>
 <line class="grid" x1="16" x2="820" y1="318" y2="318" stroke-opacity="0.5"/>
-<text class="fg" x="16" y="335.0">RustFS</text>
-<rect class="a0" x="196.0" y="325" width="12.0" height="12"/>
-<rect class="a1" x="208.0" y="325" width="15.6" height="12"/>
-<text class="fg num" x="412" y="335.0">13*</text>
-<text class="fg num" x="464" y="335.0">13</text>
-<text class="muted num" x="516" y="335.0">14</text>
-<text class="fg num" x="582" y="335.0">17*</text>
-<text class="fg num" x="634" y="335.0">17</text>
-<text class="muted num" x="686" y="335.0">24</text>
-<polyline class="spark s0" points="700.0,338.0 717.1,338.0 734.3,338.0 751.4,338.0 768.6,338.0 785.7,338.0 802.9,327.3 820.0,338.0"/>
-<polyline class="spark s1" points="700.0,338.0 717.1,338.0 734.3,338.0 751.4,338.0 768.6,338.0 785.7,338.0 802.9,324.0 820.0,338.0"/>
+<text class="fg" x="16" y="335.0">Xray Configurator</text>
+<rect class="a0" x="196.0" y="325" width="23.0" height="12"/>
+<rect class="a1" x="219.0" y="325" width="4.6" height="12"/>
+<text class="fg num" x="412" y="335.0">25*</text>
+<text class="fg num" x="464" y="335.0">10</text>
+<text class="muted num" x="516" y="335.0">49</text>
+<text class="fg num" x="582" y="335.0">5*</text>
+<text class="fg num" x="634" y="335.0">5</text>
+<text class="muted num" x="686" y="335.0">10</text>
+<polyline class="spark s0" points="700.0,331.0 715.0,324.0 730.0,338.0 745.0,331.0 760.0,338.0 775.0,331.0 790.0,338.0 805.0,338.0 820.0,338.0"/>
+<polyline class="spark s1" points="700.0,338.0 715.0,338.0 730.0,338.0 745.0,338.0 760.0,338.0 775.0,331.0 790.0,338.0 805.0,338.0 820.0,338.0"/>
 <line class="grid" x1="16" x2="820" y1="344" y2="344" stroke-opacity="0.5"/>
-<text class="fg" x="16" y="361.0">Xray</text>
-<rect class="a0" x="196.0" y="351" width="23.0" height="12"/>
-<rect class="a1" x="219.0" y="351" width="3.7" height="12"/>
-<text class="fg num" x="412" y="361.0">25*</text>
-<text class="fg num" x="464" y="361.0">10</text>
-<text class="muted num" x="516" y="361.0">49</text>
-<text class="fg num" x="582" y="361.0">4*</text>
-<text class="fg num" x="634" y="361.0">0</text>
-<text class="muted num" x="686" y="361.0">18</text>
-<polyline class="spark s0" points="700.0,357.0 717.1,350.0 734.3,364.0 751.4,357.0 768.6,364.0 785.7,357.0 802.9,364.0 820.0,364.0"/>
-<polyline class="spark s1" points="700.0,358.4 717.1,364.0 734.3,364.0 751.4,364.0 768.6,364.0 785.7,364.0 802.9,364.0 820.0,364.0"/>
+<text class="fg" x="16" y="361.0">RustFS</text>
+<rect class="a0" x="196.0" y="351" width="12.0" height="12"/>
+<rect class="a1" x="208.0" y="351" width="15.6" height="12"/>
+<text class="fg num" x="412" y="361.0">13*</text>
+<text class="fg num" x="464" y="361.0">13</text>
+<text class="muted num" x="516" y="361.0">14</text>
+<text class="fg num" x="582" y="361.0">17*</text>
+<text class="fg num" x="634" y="361.0">17</text>
+<text class="muted num" x="686" y="361.0">24</text>
+<polyline class="spark s0" points="700.0,364.0 715.0,364.0 730.0,364.0 745.0,364.0 760.0,364.0 775.0,364.0 790.0,353.3 805.0,364.0 820.0,364.0"/>
+<polyline class="spark s1" points="700.0,364.0 715.0,364.0 730.0,364.0 745.0,364.0 760.0,364.0 775.0,364.0 790.0,350.0 805.0,364.0 820.0,364.0"/>
 <line class="grid" x1="16" x2="820" y1="370" y2="370" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="387.0">Wyoming Hailo Whisper</text>
 <rect class="a1" x="196.0" y="377" width="23.9" height="12"/>
 <text class="muted mid" x="446.0" y="387.0" font-size="11">not built</text>
 <text class="fg num" x="582" y="387.0">26*</text>
-<text class="fg num" x="634" y="387.0">26</text>
+<text class="fg num" x="634" y="387.0">13</text>
 <text class="muted num" x="686" y="387.0">53</text>
-<polyline class="spark s1" points="700.0,390.0 717.1,390.0 734.3,376.0 751.4,376.0 768.6,390.0 785.7,390.0 802.9,390.0 820.0,390.0"/>
+<polyline class="spark s1" points="700.0,390.0 715.0,390.0 730.0,376.0 745.0,376.0 760.0,390.0 775.0,390.0 790.0,390.0 805.0,390.0 820.0,390.0"/>
 <line class="grid" x1="16" x2="820" y1="396" y2="396" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="413.0">Ariang</text>
 <rect class="a0" x="196.0" y="403" width="15.6" height="12"/>
@@ -173,8 +173,8 @@
 <text class="fg num" x="582" y="413.0">5*</text>
 <text class="fg num" x="634" y="413.0">0</text>
 <text class="muted num" x="686" y="413.0">10</text>
-<polyline class="spark s0" points="700.0,416.0 717.1,404.3 734.3,416.0 751.4,416.0 768.6,402.0 785.7,402.0 802.9,416.0 820.0,416.0"/>
-<polyline class="spark s1" points="700.0,416.0 717.1,404.3 734.3,416.0 751.4,416.0 768.6,416.0 785.7,416.0 802.9,416.0 820.0,416.0"/>
+<polyline class="spark s0" points="700.0,416.0 715.0,404.3 730.0,416.0 745.0,416.0 760.0,402.0 775.0,402.0 790.0,416.0 805.0,416.0 820.0,416.0"/>
+<polyline class="spark s1" points="700.0,416.0 715.0,404.3 730.0,416.0 745.0,416.0 760.0,416.0 775.0,416.0 790.0,416.0 805.0,416.0 820.0,416.0"/>
 <line class="grid" x1="16" x2="820" y1="422" y2="422" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="439.0">Course Watch</text>
 <rect class="a0" x="196.0" y="429" width="4.6" height="12"/>
@@ -185,32 +185,32 @@
 <text class="fg num" x="582" y="439.0">11*</text>
 <text class="fg num" x="634" y="439.0">11</text>
 <text class="muted num" x="686" y="439.0">12</text>
-<polyline class="spark s0" points="700.0,442.0 717.1,442.0 734.3,442.0 751.4,442.0 768.6,442.0 785.7,430.3 802.9,442.0 820.0,442.0"/>
-<polyline class="spark s1" points="700.0,442.0 717.1,442.0 734.3,442.0 751.4,442.0 768.6,428.0 785.7,430.3 802.9,442.0 820.0,442.0"/>
+<polyline class="spark s0" points="700.0,442.0 715.0,442.0 730.0,442.0 745.0,442.0 760.0,442.0 775.0,430.3 790.0,442.0 805.0,442.0 820.0,442.0"/>
+<polyline class="spark s1" points="700.0,442.0 715.0,442.0 730.0,442.0 745.0,442.0 760.0,428.0 775.0,430.3 790.0,442.0 805.0,442.0 820.0,442.0"/>
 <line class="grid" x1="16" x2="820" y1="448" y2="448" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="465.0">HevSocks5 TProxy</text>
 <rect class="a0" x="196.0" y="455" width="9.2" height="12"/>
 <rect class="a1" x="205.2" y="455" width="4.6" height="12"/>
 <text class="fg num" x="412" y="465.0">10*</text>
-<text class="fg num" x="464" y="465.0">10</text>
+<text class="fg num" x="464" y="465.0">5</text>
 <text class="muted num" x="516" y="465.0">16</text>
 <text class="fg num" x="582" y="465.0">5*</text>
 <text class="fg num" x="634" y="465.0">5</text>
 <text class="muted num" x="686" y="465.0">6</text>
-<polyline class="spark s0" points="700.0,468.0 717.1,468.0 734.3,454.0 751.4,468.0 768.6,468.0 785.7,454.0 802.9,468.0 820.0,468.0"/>
-<polyline class="spark s1" points="700.0,468.0 717.1,468.0 734.3,468.0 751.4,468.0 768.6,468.0 785.7,454.0 802.9,468.0 820.0,468.0"/>
+<polyline class="spark s0" points="700.0,468.0 715.0,468.0 730.0,454.0 745.0,468.0 760.0,468.0 775.0,454.0 790.0,468.0 805.0,468.0 820.0,468.0"/>
+<polyline class="spark s1" points="700.0,468.0 715.0,468.0 730.0,468.0 745.0,468.0 760.0,468.0 775.0,454.0 790.0,468.0 805.0,468.0 820.0,468.0"/>
 <line class="grid" x1="16" x2="820" y1="474" y2="474" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="491.0">SNI Socket Proxy</text>
 <rect class="a0" x="196.0" y="481" width="4.6" height="12"/>
 <rect class="a1" x="200.6" y="481" width="5.5" height="12"/>
 <text class="fg num" x="412" y="491.0">5*</text>
-<text class="fg num" x="464" y="491.0">5</text>
+<text class="fg num" x="464" y="491.0">0</text>
 <text class="muted num" x="516" y="491.0">10</text>
 <text class="fg num" x="582" y="491.0">6*</text>
 <text class="fg num" x="634" y="491.0">6</text>
 <text class="muted num" x="686" y="491.0">7</text>
-<polyline class="spark s0" points="700.0,494.0 717.1,494.0 734.3,482.3 751.4,494.0 768.6,494.0 785.7,494.0 802.9,494.0 820.0,494.0"/>
-<polyline class="spark s1" points="700.0,494.0 717.1,494.0 734.3,494.0 751.4,494.0 768.6,494.0 785.7,480.0 802.9,494.0 820.0,494.0"/>
+<polyline class="spark s0" points="700.0,494.0 715.0,494.0 730.0,482.3 745.0,494.0 760.0,494.0 775.0,494.0 790.0,494.0 805.0,494.0 820.0,494.0"/>
+<polyline class="spark s1" points="700.0,494.0 715.0,494.0 730.0,494.0 745.0,494.0 760.0,494.0 775.0,480.0 790.0,494.0 805.0,494.0 820.0,494.0"/>
 <line class="grid" x1="16" x2="820" y1="500" y2="500" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="517.0">Qdrant</text>
 <rect class="a0" x="196.0" y="507" width="10.1" height="12"/>
@@ -220,8 +220,8 @@
 <text class="fg num" x="582" y="517.0">0*</text>
 <text class="fg num" x="634" y="517.0">0</text>
 <text class="muted num" x="686" y="517.0">1</text>
-<polyline class="spark s0" points="700.0,520.0 717.1,520.0 734.3,520.0 751.4,520.0 768.6,520.0 785.7,506.0 802.9,520.0 820.0,508.3"/>
-<polyline class="spark s1" points="700.0,520.0 717.1,520.0 734.3,520.0 751.4,520.0 768.6,520.0 785.7,520.0 802.9,520.0 820.0,520.0"/>
+<polyline class="spark s0" points="700.0,520.0 715.0,520.0 730.0,520.0 745.0,520.0 760.0,520.0 775.0,506.0 790.0,520.0 805.0,508.3 820.0,520.0"/>
+<polyline class="spark s1" points="700.0,520.0 715.0,520.0 730.0,520.0 745.0,520.0 760.0,520.0 775.0,520.0 790.0,520.0 805.0,520.0 820.0,520.0"/>
 <line class="grid" x1="16" x2="820" y1="526" y2="526" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="543.0">Netmaker Client</text>
 <rect class="a0" x="196.0" y="533" width="4.6" height="12"/>
@@ -232,8 +232,8 @@
 <text class="fg num" x="582" y="543.0">5*</text>
 <text class="fg num" x="634" y="543.0">5</text>
 <text class="muted num" x="686" y="543.0">32</text>
-<polyline class="spark s0" points="700.0,546.0 717.1,546.0 734.3,546.0 751.4,546.0 768.6,546.0 785.7,532.0 802.9,546.0 820.0,546.0"/>
-<polyline class="spark s1" points="700.0,546.0 717.1,546.0 734.3,546.0 751.4,546.0 768.6,546.0 785.7,532.0 802.9,546.0 820.0,546.0"/>
+<polyline class="spark s0" points="700.0,546.0 715.0,546.0 730.0,546.0 745.0,546.0 760.0,546.0 775.0,532.0 790.0,546.0 805.0,546.0 820.0,546.0"/>
+<polyline class="spark s1" points="700.0,546.0 715.0,546.0 730.0,546.0 745.0,546.0 760.0,546.0 775.0,532.0 790.0,546.0 805.0,546.0 820.0,546.0"/>
 <line class="grid" x1="16" x2="820" y1="552" y2="552" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="569.0">PrintGuard</text>
 <rect class="a0" x="196.0" y="559" width="2.0" height="12"/>
@@ -244,8 +244,8 @@
 <text class="fg num" x="582" y="569.0">5*</text>
 <text class="fg num" x="634" y="569.0">5</text>
 <text class="muted num" x="686" y="569.0">5</text>
-<polyline class="spark s0" points="700.0,572.0 717.1,572.0 734.3,572.0 751.4,572.0 768.6,572.0 785.7,572.0 802.9,572.0 820.0,572.0"/>
-<polyline class="spark s1" points="700.0,572.0 717.1,572.0 734.3,572.0 751.4,572.0 768.6,572.0 785.7,572.0 802.9,572.0 820.0,572.0"/>
+<polyline class="spark s0" points="700.0,572.0 715.0,572.0 730.0,572.0 745.0,572.0 760.0,572.0 775.0,572.0 790.0,572.0 805.0,572.0 820.0,572.0"/>
+<polyline class="spark s1" points="700.0,572.0 715.0,572.0 730.0,572.0 745.0,572.0 760.0,572.0 775.0,572.0 790.0,572.0 805.0,572.0 820.0,572.0"/>
 <line class="grid" x1="16" x2="820" y1="578" y2="578" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="595.0">SniProxy</text>
 <rect class="a1" x="196.0" y="585" width="4.6" height="12"/>
@@ -255,8 +255,8 @@
 <text class="fg num" x="582" y="595.0">5*</text>
 <text class="fg num" x="634" y="595.0">5</text>
 <text class="muted num" x="686" y="595.0">6</text>
-<polyline class="spark s0" points="700.0,598.0 717.1,598.0 734.3,598.0 751.4,598.0 768.6,598.0 785.7,598.0 802.9,598.0 820.0,598.0"/>
-<polyline class="spark s1" points="700.0,598.0 717.1,598.0 734.3,598.0 751.4,598.0 768.6,598.0 785.7,584.0 802.9,598.0 820.0,598.0"/>
+<polyline class="spark s0" points="700.0,598.0 715.0,598.0 730.0,598.0 745.0,598.0 760.0,598.0 775.0,598.0 790.0,598.0 805.0,598.0 820.0,598.0"/>
+<polyline class="spark s1" points="700.0,598.0 715.0,598.0 730.0,598.0 745.0,598.0 760.0,598.0 775.0,584.0 790.0,598.0 805.0,598.0 820.0,598.0"/>
 <line class="grid" x1="16" x2="820" y1="604" y2="604" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="621.0">Go SOCKS5 Proxy</text>
 <rect class="a1" x="196.0" y="611" width="3.7" height="12"/>
@@ -264,10 +264,10 @@
 <text class="fg num" x="464" y="621.0">0</text>
 <text class="muted num" x="516" y="621.0">1</text>
 <text class="fg num" x="582" y="621.0">4*</text>
-<text class="fg num" x="634" y="621.0">4</text>
+<text class="fg num" x="634" y="621.0">0</text>
 <text class="muted num" x="686" y="621.0">5</text>
-<polyline class="spark s0" points="700.0,624.0 717.1,624.0 734.3,624.0 751.4,624.0 768.6,624.0 785.7,624.0 802.9,624.0 820.0,624.0"/>
-<polyline class="spark s1" points="700.0,624.0 717.1,624.0 734.3,610.0 751.4,624.0 768.6,624.0 785.7,624.0 802.9,624.0 820.0,624.0"/>
+<polyline class="spark s0" points="700.0,624.0 715.0,624.0 730.0,624.0 745.0,624.0 760.0,624.0 775.0,624.0 790.0,624.0 805.0,624.0 820.0,624.0"/>
+<polyline class="spark s1" points="700.0,624.0 715.0,624.0 730.0,610.0 745.0,624.0 760.0,624.0 775.0,624.0 790.0,624.0 805.0,624.0 820.0,624.0"/>
 <line class="grid" x1="16" x2="820" y1="630" y2="630" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="647.0">Ollama</text>
 <text class="fg num" x="412" y="647.0">0*</text>
@@ -276,15 +276,15 @@
 <text class="fg num" x="582" y="647.0">0*</text>
 <text class="fg num" x="634" y="647.0">0</text>
 <text class="muted num" x="686" y="647.0">45</text>
-<polyline class="spark s0" points="700.0,650.0 717.1,650.0 734.3,650.0 751.4,650.0 768.6,650.0 785.7,650.0 802.9,650.0 820.0,650.0"/>
-<polyline class="spark s1" points="700.0,650.0 717.1,650.0 734.3,650.0 751.4,650.0 768.6,650.0 785.7,650.0 802.9,650.0 820.0,650.0"/>
+<polyline class="spark s0" points="700.0,650.0 715.0,650.0 730.0,650.0 745.0,650.0 760.0,650.0 775.0,650.0 790.0,650.0 805.0,650.0 820.0,650.0"/>
+<polyline class="spark s1" points="700.0,650.0 715.0,650.0 730.0,650.0 745.0,650.0 760.0,650.0 775.0,650.0 790.0,650.0 805.0,650.0 820.0,650.0"/>
 <line class="grid" x1="16" x2="820" y1="656" y2="656" stroke-opacity="0.5"/>
 <text class="fg" x="16" y="673.0">Hailo Daemon</text>
 <text class="muted mid" x="446.0" y="673.0" font-size="11">not built</text>
 <text class="fg num" x="582" y="673.0">0*</text>
 <text class="fg num" x="634" y="673.0">0</text>
 <text class="muted num" x="686" y="673.0">1</text>
-<polyline class="spark s1" points="700.0,676.0 717.1,676.0 734.3,676.0 751.4,676.0 768.6,676.0 785.7,676.0 802.9,676.0 820.0,676.0"/>
+<polyline class="spark s1" points="700.0,676.0 715.0,676.0 730.0,676.0 745.0,676.0 760.0,676.0 775.0,676.0 790.0,676.0 805.0,676.0 820.0,676.0"/>
 <line class="grid" x1="16" x2="820" y1="682" y2="682" stroke-opacity="0.5"/>
 <text class="muted" x="16" y="708" font-size="11">red = no downloads in 30 days (app name: on every arch) · * = less history than the window (since 2026-11-28)</text>
 </svg>
