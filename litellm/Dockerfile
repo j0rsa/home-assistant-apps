@@ -1,7 +1,7 @@
 # Tracked via PyPI (not GHCR) so Renovate gets release timestamps and can apply
 # minimumReleaseAge; every stable PyPI release has a matching GHCR image tag.
 # renovate: datasource=pypi depName=litellm
-ARG LITELLM_VERSION=1.111.1
+ARG LITELLM_VERSION=1.113.2
 ARG UPSTREAM_IMAGE=ghcr.io/berriai/litellm:${LITELLM_VERSION}
 ARG BUILD_FROM=ghcr.io/home-assistant/base-ubuntu:26.04
 

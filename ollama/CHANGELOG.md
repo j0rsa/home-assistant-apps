@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.40.22
+
+- Update upstream from `0.40.19` to `0.40.22` ([compare](https://github.com/ollama/ollama/compare/v0.40.19...v0.40.22))
+- Upstream v0.40.20 ([notes](https://github.com/ollama/ollama/releases/tag/v0.40.20))
+- Chats on Apple silicon now retain restore points by @jmorganca in #20012
+- Faster Inkling speculative decoding for batched requests on Apple silicon by @dhiltgen in #20016
+- Gemma 4 now respects larger image budgets by @jaingaurav in #20054
+- Gemma 4 tool calls changes by @milennalim in #20049 and #20046
+- ollama launch claude fixed local model context limits by @hoyyeva in #17058
+- ollama show multiple licenses by @dhiltgen in #20106
+- OpenAI-compatible completion endpointschanges by @milennalim in #20077 #20105 and #20080
+- Updated MLX and llama.cpp by @pdevine in #19953 and @dhiltgen in #20086 and #20088
+- @milennalim made their first contribution in #20049
+- Upstream v0.40.21 ([notes](https://github.com/ollama/ollama/releases/tag/v0.40.21))
+- build: add sm120 to cuda woa preset by @sarahwu185 in https://github.com/ollama/ollama/pull/20138
+- llama.cpp: version bump b12973 by @dhiltgen in https://github.com/ollama/ollama/pull/20145
+- docs: document licenses field in show api by @mintlify[bot] in https://github.com/ollama/ollama/pull/20125
+- @mintlify[bot] made their first contribution in https://github.com/ollama/ollama/pull/20125
+- @sarahwu185 made their first contribution in https://github.com/ollama/ollama/pull/20138
+- Upstream v0.40.22 ([notes](https://github.com/ollama/ollama/releases/tag/v0.40.22))
+- Inkling 2 Mini performance improvements on MLX
+- Improved concurrency performance for drafting models on MLX
+- MLX models now honor stop sequences, ending generation at the first match with
+- The Go SDK and desktop app report an interruption when a chat or generate
+- `ollama run` now sets thinking levels from the model's capabilities, so Qwen4
+- `ollama launch` with Claude now uses the context size Ollama allocated for
+- EmbeddingGemma 2 image embeddings now use the reference 280-token budget
+- Malformed registry responses can no longer crash the server during pull or
+- Molmo 3 ends the turn instead of generating to the token limit when a chat
+- The desktop app's chat sidebar opens immediately with long histories
+- Added B300 (sm103) support to the Windows CUDA build, and updated MLX and
 ## 0.40.19
 
 - Update upstream from `0.40.18` to `0.40.19` ([compare](https://github.com/ollama/ollama/compare/v0.40.18...v0.40.19))

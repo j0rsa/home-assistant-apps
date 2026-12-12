@@ -2,7 +2,7 @@
 # Pinned by tag and multi-arch index digest (amd64 + arm64); Renovate updates both.
 # Upstream already provides Python, the models, the dashboard and MediaMTX, plus
 # WORKDIR /app and the MODEL_DIR / STATIC_DIR / MEDIAMTX_* environment.
-FROM ghcr.io/oliverbravery/printguard:3.1.0@sha256:7bf0cf79cdd26b3c99f4b34495a42484859d4c1ed7a69129eee38f503423c9a1
+FROM ghcr.io/oliverbravery/printguard:3.1.1@sha256:ffb581cf5dd75be8845d26efa4f43daf0c1fd2984dc76486519e681fbad51141
 
 COPY run.py /run.py
 

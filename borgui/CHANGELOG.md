@@ -1,5 +1,89 @@
 # Changelog
 
+## 2.4.12
+
+- Update upstream from `2.4.11` to `2.4.12` ([compare](https://github.com/karanhudia/borg-ui/compare/v2.4.11...v2.4.12))
+- Release 2.4.12 ([notes](https://github.com/karanhudia/borg-ui/releases/tag/v2.4.12))
+- MCP** (Pro): connect an AI client to Borg UI. It now has guided prompts, tools that can create and manage things, and full access in which every destructive action shows a preview and waits for your confirmation. Passphrases are shown once and never pass through the AI client.
+- MQTT**: no longer marked beta. The Retain toggle, which never took effect, is gone.
+- Pre-restore and post-restore hooks**, which also run on agents and finish after a server restart.
+- Windows PC preset** for SSH connections, and key deployment that works with Windows OpenSSH hosts.
+- Plan scripts run on the source host**, and remote execution goes through the host a plan's locations share.
+- Repository dialog**: the Advanced step is now two steps, Performance and Scripts.
+- Installable web app**: browsers can install Borg UI as an app.
+- Welcome flow**: it confirms that this machine is protected before offering Quick Start.
+- Cancel and restart**: cancelled jobs keep reading their output to the end and still escalate to SIGKILL after a second cancel. Restores, restore checks and their hooks continue on agents through a server restart.
+- Agents**: jobs whose command left a process holding its output are now reported instead of hanging. A replaced session ends quietly, and agents never signal a reused process-group id.
+- Remote backups**: progress is recorded while Borg runs, and output of any length is read. Borg ends when the SSH command fails, and the database rolls back before the failure is written.
+- Scheduling**: a run waiting for an offline agent no longer takes a slot. Reports are sent once around their tick, and a plan run that skipped every repository no longer counts toward the minimum interval.
+- Performance**: backup, check, compact, prune, restore and the operations runner keep their periodic database work off the event loop. Request handlers release their database connection while Borg runs.
+- Database**: SQLite tables that lost AUTOINCREMENT get it back.
+- Borg 2**: `/stats` works for server repositories, and info, archive and stats calls wait for the repository's turn.
+- Dashboard errors reported on 2.4.11**: OIDC behind NO_PROXY, Quick Setup, SSH timeouts, cancelled agent jobs and CI reports.
+- Downloads**: a streamed agent download that ends early is marked incomplete, and a server folder download stops when the client goes away.
+- Docker images** now include an SBOM.
+- chore(release): bump version to 2.4.12 (3a0a5a80)
+- fix(services): keep reading a cancelled job's output to the end (#1698) (c7136e82)
+- perf(prune_compare): the comparison's dry runs check out no connection on the loop (#1700) (8f45fc4e)
+- test(migrations): drop the duplicate upgrade checks of the AUTOINCREMENT test (#1702) (228cbbee)
+- fix(mqtt): drop the Retain toggle that never took effect (#1707) (6c37427f)
+- feat(mqtt): take MQTT out of beta (#1705) (b5c53126)
+- feat(mcp): take MCP out of beta (#1703) (c1f55b45)
+- fix: open dashboard errors on 2.4.11 (OIDC NO_PROXY, quick setup, SSH timeout, canceled agent jobs, CI reports) (#1701) (c7823f75)
+- feat(search): time-first file history with icon actions and download (#1699) (f14c1c97)
+- perf(operations): the runner gives its connection back while Borg runs (#1683) (66bca82e)
+- docs(spec): mark universal search phase 3 done (#1697) (7c7cf951)
+- feat(search): view and compare small text files from file history (phase 3) (#1695) (ad192db9)
+- fix(remote-backup): end Borg when the SSH command fails; roll back before the failure writes (#1685) (4fa3ef63)
+- fix(schedule): a run waiting for an agent that is away takes no slot (#1686) (9bdd228c)
+- fix(process-cancel): keep the SIGKILL escalation through a second cancel (#1684) (d5df50e2)
+- fix(agent): do not signal a process-group id that was taken again (#1696) (e6de456f)
+- fix(db): declare AUTOINCREMENT on the SQLite tables that lost it (#1688) (3dc3308c)
+- feat(search): universal search page and header box (phase 2) (#1693) (7402ce0a)
+- feat(search): universal filename search across repositories (backend) (#1692) (1f78cc6c)
+- fix(mcp): show the confirmation preview in structured content (#1691) (69305fcc)
+- feat(ssh): add a Windows PC setup preset (#1689) (9487a150)
+- fix(ssh): deploy keys to Windows OpenSSH hosts (#1687) (429af6d6)
+- fix(mcp): proxy /mcp in the Vite dev server and tidy the connect dialog (#1690) (0b566b8c)
+- chore(deps): bump the backend-minor-patch group across 1 directory with 7 updates (#1679) (465db2e7)
+- feat(welcome): say This machine is protected before offering Quick Start (#1682) (b23c11ba)
+- fix(self-restore): fit the restore wizard to its content (#1681) (e026acb0)
+- chore(deps-dev): bump Storybook to 11.0.3 (combined) (#1680) (142276e3)
+- fix(restart): finish the post-restore hooks of an agent restore after a restart (#1671) (f85a1286)
+- chore(deps): bump the frontend-minor-patch group (#1673) (b50ac7a2)
+- chore(deps): bump cryptography from 50.0.2 to 51.0.1 (#1678) (e92149cc)
+- Bound agent output reads after detached pipe holders (#1665) (c9259e60)
+- fix(backup): bound resumed post-backup hooks by the server time of the agent's outcome (#1662) (682e95a0)
+- fix(repositories): refuse Borg 2 info, archives and stats before the repository turn (#1668) (8165e7bb)
+- fix(archives): take back an agent download's job when the response ends before its body starts (#1664) (16ba0865)
+- fix(agents): end a replaced agent session quietly (#1666) (7b8fa9c8)
+- fix(events): keep one queue per SSE connection instead of one per user (#1663) (8d465f69)
+- ci(runtime-base): rebuild the final stage without the build cache (#1661) (d2473122)
+- test(rclone): stub the remote listing in the repository storage update test (#1670) (0eceeed1)
+- test(archives): synchronize the streamed download cancel tests on events (#1667) (378c39a0)
+- fix(agent): report short jobs whose command left a pipe holder; cancel and bound the archive listing (#1659) (61d16692)
+- fix(restart): a restore and a restore check on an agent go on through a server restart (#1650) (ecaa0118)
+- fix(restart): finish the post-backup hooks of an agent repository after a restart (#1655) (c6821698)
+- fix(backup-plans): run a plan's remote execution through the host its locations share (#1658) (543291b2)
+- test: make two flaky tests robust (process-cancel reader, PostgreSQL schema drop) (#1660) (3f03dcb8)
+- fix(this-machine): UI gaps from the recorded walkthrough (#1635) (815cd848)
+- perf(services): read the archive delete's heartbeat off the event loop and end a maintenance job with its process (#1654) (1b8e0faf)
+- fix(borg2): make /stats work for a server repository (#1652) (1b99eadf)
+- test(this-machine): narrow the smoke's plan so it finishes in CI (#1656) (21a187b2)
+- fix(agent): report a job whose command left a process holding its output (#1634) (470f13de)
+- fix(restore): run the post-restore hooks of a restore a restart interrupted (#1651) (9507ada0)
+- fix(remote-backup): record progress while Borg runs and read output of any length (#1648) (33928c28)
+- fix(operations): keep the verdict of work an agent finished before a cancel reached it (#1649) (72aa74b8)
+- test(agents): start the two sessions of the two-hellos test one after the other (#1647) (7304c1ad)
+- test(this-machine): live smoke and an end-to-end testing handoff (#1633) (9d5cc95e)
+- feat(repositories): split the repository dialog's Advanced step into Performance and Scripts (#1636) (e494ec7f)
+- perf(services): keep the periodic database work of check, compact, prune, restore and remote backup off the event loop (#1637) (f75564b0)
+- fix(schedule): send a report once around its tick and probe changed or grouped sources (#1641) (23697127)
+- fix(archives): end a streamed agent download incomplete unless its job succeeded (#1638) (39ce2d15)
+- fix(borg): a closed stream no longer waits for output nobody read (#1639) (203be817)
+- fix(backup-plans): a run that skipped every repository does not count toward the minimum interval (#1640) (e6aa5afa)
+- fix(this-machine): a restored instance no longer shows its snapshot as failed (#1632) (e68d108b)
+- … truncated upstream notes ([full notes](https://github.com/karanhudia/borg-ui/releases/tag/v2.4.12))
 ## 2.4.11-1
 
 - Fix startup failure "Borg command failed with return code 127": upstream 2.4.11 moved the
