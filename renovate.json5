@@ -2,6 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "rebaseWhen": "behind-base-branch",
   "dependencyDashboard": true,
+  // Don't post the "renovate/stability-days" commit status. When Renovate can't write a
+  // commit status it aborts the whole repository run silently (no PRs, no dashboard
+  // update); that blocked every update from 2026-12-03, once the litellm rule below
+  // (minimumReleaseAge) joined a branch and the status write started failing.
+  // The status isn't needed: internalChecksFilter "strict" already keeps releases
+  // younger than minimumReleaseAge out of branches.
+  "statusCheckNames": {
+    "minimumReleaseAge": null
+  },
   "labels": ["dependencies", "no-stale"],
   "commitMessagePrefix": "⬆️",
   "commitMessageTopic": "{{depName}}",
