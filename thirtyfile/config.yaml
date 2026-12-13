@@ -1,0 +1,47 @@
+---
+name: ThirtyFile
+version: 1.5.1
+slug: thirtyfile
+description: |
+  ThirtyFile
+
+  Self-hosted file manager that looks and works like Windows File Explorer, in
+  your browser: tabs, folder tree, share links, WebDAV, SFTP and Office previews.
+url: https://github.com/ThirtyFile/ThirtyFile
+arch:
+  - aarch64
+  - amd64
+image: "ghcr.io/j0rsa/happ-thirtyfile-{arch}"
+init: false
+startup: services
+boot: auto
+udev: false
+backup: cold
+map:
+  - share:rw
+  - media:rw
+  - backup:ro
+webui: http://[HOST]:[PORT:8080]/
+watchdog: http://[HOST]:[PORT:8080]/api/health
+ports:
+  8080/tcp: 8088
+  2022/tcp: null
+ports_description:
+  8080/tcp: Web interface, WebDAV and API (ThirtyFile's own sign-in)
+  2022/tcp: SFTP (also enable it in Control panel › General › Apps and protocols)
+options:
+  admin_password: ""
+  storage_path: /share/thirtyfile
+  trash_days: 30
+  max_upload_mb: 0
+  secure_cookie: false
+  trust_proxy: ""
+  log_level: info
+schema:
+  admin_password: password?
+  storage_path: str
+  trash_days: int(0,)
+  max_upload_mb: int(0,)
+  secure_cookie: bool
+  trust_proxy: str?
+  log_level: list(error|warn|info|debug|trace)

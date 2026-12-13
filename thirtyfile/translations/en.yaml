@@ -1,0 +1,38 @@
+---
+configuration:
+  admin_password:
+    name: Admin password
+    description: >-
+      Password of the admin account, used on the first start only. Left empty,
+      ThirtyFile creates a random one and prints it to this app's log. Change it
+      in ThirtyFile after signing in; changing it here later has no effect.
+  storage_path:
+    name: Storage folder
+    description: >-
+      Where your files are kept, as ordinary folders (company, teams, users). Must
+      be under /share or /media.
+  trash_days:
+    name: Trash days
+    description: Days deleted items stay in the trash. 0 keeps them forever.
+  max_upload_mb:
+    name: Maximum upload (MB)
+    description: Largest file that can be uploaded. 0 means no limit.
+  secure_cookie:
+    name: Secure cookie (HTTPS)
+    description: >-
+      Turn on when ThirtyFile is reached over HTTPS, for example through a reverse
+      proxy or Cloudflare Tunnel.
+  trust_proxy:
+    name: Trusted reverse proxy
+    description: >-
+      Addresses of a reverse proxy in front of ThirtyFile whose X-Forwarded headers
+      are believed, for example 172.30.32.0/23 for apps on this Home Assistant, or
+      true for every private address. Leave empty without a proxy.
+  log_level:
+    name: Log level
+    description: How much ThirtyFile writes to the log.
+network:
+  8080/tcp: Web interface, WebDAV and API, protected by ThirtyFile's own sign-in.
+  2022/tcp: >-
+    SFTP. Also turn on SFTP in ThirtyFile (Control panel › General › Apps and
+    protocols). Leave disabled if you don't use it.
