@@ -1,48 +1,33 @@
 #!/usr/bin/with-contenv bashio
 # shellcheck shell=bash
 set -euo pipefail
+umask 077
 
 # Accounts, settings, the database and secret.key live in the app's /data (included in
 # backups). A subfolder keeps them apart from the Supervisor's options.json.
 export THIRTYFILE_DATA=/data/thirtyfile
 # ThirtyFile's built-in storage ("My files", "All files", team spaces) also lives in /data.
 # It must not sit inside a Home Assistant folder: ThirtyFile refuses to show a folder
-# that contains its storage as a space, and every HA folder is shown as one below.
+# that contains its storage as a space, and every HA folder is shown as one.
 export THIRTYFILE_STORAGE=/data/storage
 mkdir -p "${THIRTYFILE_DATA}" "${THIRTYFILE_STORAGE}"
 
-# The Home Assistant folders mapped in config.yaml, shown as spaces (name|path).
-HA_FOLDERS=(
-    "Home Assistant|/homeassistant"
-    "Share|/share"
-    "Media|/media"
-    "Backup|/backup"
-    "SSL|/ssl"
-    "App configs|/app_configs"
-    "Local apps|/local_apps"
-)
-PROVISIONED="${THIRTYFILE_DATA}/.ha-folder-spaces"
-
-FIRST_START=false
-[[ -e "${THIRTYFILE_DATA}/drive.db" ]] || FIRST_START=true
-
-ADMIN_PASSWORD=""
-if [[ "${FIRST_START}" == "true" ]]; then
-    # ThirtyFile creates the admin account from this on the first start only. Without the
-    # option, make the password here (instead of letting ThirtyFile do it) so the first
-    # start can sign in once and add the Home Assistant folders as spaces.
-    if bashio::config.has_value 'admin_password'; then
-        ADMIN_PASSWORD=$(bashio::config 'admin_password')
-    else
-        # Finite input, so no SIGPIPE trips pipefail
-        ADMIN_PASSWORD=$(head -c 48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')
-        ADMIN_PASSWORD="${ADMIN_PASSWORD:0:20}"
-        bashio::log.warning "First start: created the admin account 'admin' with password: ${ADMIN_PASSWORD}"
-        bashio::log.warning "Sign in and change it right away (account menu › Password)."
-    fi
-    export THIRTYFILE_ADMIN_PASSWORD="${ADMIN_PASSWORD}"
-elif bashio::config.has_value 'admin_password'; then
-    bashio::log.info "admin_password is only used on the first start; change the password in ThirtyFile."
+# The shared account the sidebar panel signs in as ("admin") gets a password only this app
+# knows, kept in /data. On the first start ThirtyFile creates the account with it; later the
+# Ingress proxy signs in with it (and repairs it if it was changed in ThirtyFile).
+SECRET_DIR=/data/thirtyfile-ingress
+SECRET_FILE="${SECRET_DIR}/admin.secret"
+mkdir -p "${SECRET_DIR}"
+chmod 700 "${SECRET_DIR}"
+if [[ ! -s "${SECRET_FILE}" ]]; then
+    # Finite input, so no SIGPIPE trips pipefail
+    SECRET=$(head -c 64 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')
+    printf '%s' "${SECRET:0:32}" > "${SECRET_FILE}"
+    chmod 600 "${SECRET_FILE}"
+fi
+if [[ ! -e "${THIRTYFILE_DATA}/drive.db" ]]; then
+    THIRTYFILE_ADMIN_PASSWORD=$(cat "${SECRET_FILE}")
+    export THIRTYFILE_ADMIN_PASSWORD
 fi
 
 THIRTYFILE_TRASH_DAYS=$(bashio::config 'trash_days')
@@ -55,59 +40,40 @@ if bashio::config.has_value 'trust_proxy'; then
     THIRTYFILE_TRUST_PROXY=$(bashio::config 'trust_proxy')
     export THIRTYFILE_TRUST_PROXY
 fi
+case "${LOG_LEVEL}" in
+    debug|trace) export TF_INGRESS_LOG=DEBUG ;;
+    error) export TF_INGRESS_LOG=ERROR ;;
+    *) export TF_INGRESS_LOG=INFO ;;
+esac
 
-# Listen addresses inside the container; the host ports are set on the Network tab.
+# ThirtyFile listens on 8080 (reached by the Ingress proxy, and directly only if port 8080
+# is published on the Network tab); the proxy listens on 8099 for Ingress.
 export THIRTYFILE_ADDR=0.0.0.0:8080
 export THIRTYFILE_SFTP_ADDR=0.0.0.0:2022
 
 # THIRTYFILE_RUN_AS is deliberately not set: the server keeps running as root so it can
 # read and write the Home Assistant folders, which belong to root.
 
-# Signs in as admin once ThirtyFile is up and adds every mapped Home Assistant folder as
-# a space owned by the admin. Runs in the background on the first start only; a folder
-# that is already shown by a space is left as it is.
-add_ha_folder_spaces() {
-    local base="http://127.0.0.1:8080" jar code name path entry added=0
-    for _ in $(seq 1 120); do
-        curl -fs -o /dev/null "${base}/api/health" && break
-        sleep 1
-    done
-    jar=$(mktemp)
-    chmod 600 "${jar}"
-    code=$(jq -n --arg p "${ADMIN_PASSWORD}" '{username: "admin", password: $p}' |
-        curl -s -o /dev/null -w '%{http_code}' -c "${jar}" -H 'Content-Type: application/json' \
-            --data-binary @- "${base}/api/auth/login") || code=000
-    if [[ "${code}" != "200" ]]; then
-        bashio::log.warning "Could not sign in to add the Home Assistant folders (HTTP ${code}); add them under Control panel › Spaces › New folder space."
-        rm -f "${jar}"
-        return 0
-    fi
-    for entry in "${HA_FOLDERS[@]}"; do
-        name="${entry%%|*}"
-        path="${entry#*|}"
-        [[ -d "${path}" ]] || continue
-        code=$(jq -n --arg n "${name}" --arg p "${path}" '{name: $n, source_path: $p}' |
-            curl -s -o /dev/null -w '%{http_code}' -b "${jar}" -H 'Content-Type: application/json' \
-                --data-binary @- "${base}/api/drives") || code=000
-        case "${code}" in
-            200|201) bashio::log.info "Added ${path} as the space '${name}'"; added=$((added + 1)) ;;
-            409) bashio::log.info "${path} is already shown as a space" ;;
-            *) bashio::log.warning "Could not add ${path} as a space (HTTP ${code})" ;;
-        esac
-    done
-    rm -f "${jar}"
-    touch "${PROVISIONED}"
-    bashio::log.info "Home Assistant folders added as spaces: ${added}"
-}
-
 bashio::log.info "Data: ${THIRTYFILE_DATA}, storage: ${THIRTYFILE_STORAGE}"
 bashio::log.info "Trash: ${THIRTYFILE_TRASH_DAYS} days, max upload: ${THIRTYFILE_MAX_UPLOAD_MB} MB (0 = no limit), secure cookie: ${THIRTYFILE_SECURE_COOKIE}, trust proxy: ${THIRTYFILE_TRUST_PROXY:-false}, log: ${RUST_LOG}"
+bashio::log.info "Starting ThirtyFile and the Ingress proxy"
 
-if [[ "${FIRST_START}" == "true" ]]; then
-    add_ha_folder_spaces &
-elif [[ ! -e "${PROVISIONED}" ]]; then
-    bashio::log.info "To show the Home Assistant folders, add them under Control panel › Spaces › New folder space (/homeassistant, /share, /media, /backup, /ssl, /app_configs, /local_apps)."
-fi
+thirtyfile &
+TF_PID=$!
+# The proxy doesn't need the admin password from the environment
+env -u THIRTYFILE_ADMIN_PASSWORD python3 -I /usr/local/lib/thirtyfile-ingress/proxy.py &
+PROXY_PID=$!
 
-bashio::log.info "Starting ThirtyFile"
-exec thirtyfile
+stop() {
+    kill -TERM "${PROXY_PID}" "${TF_PID}" 2>/dev/null || true
+}
+trap stop TERM INT
+
+# Either one exiting stops the app, so the Supervisor's watchdog restarts both.
+set +e
+wait -n "${TF_PID}" "${PROXY_PID}"
+CODE=$?
+stop
+wait
+bashio::log.info "Stopped (exit code ${CODE})"
+exit "${CODE}"
