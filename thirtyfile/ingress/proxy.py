@@ -5,10 +5,12 @@ which Ingress needs. This proxy sits between the Supervisor's Ingress and Thirty
 (127.0.0.1:8080) and provides them:
 
 * Sign-in: everyone who opens the sidebar panel uses one shared ThirtyFile account
-  (``admin``). The proxy keeps that account's session on the server side and adds it to
-  every request; the browser never holds a ThirtyFile session. The account's password
-  lives in /data and is managed here: if someone changes it or turns on two-factor
-  sign-in, the proxy resets them with ThirtyFile's own CLI and signs in again.
+  (``admin``). The proxy keeps that account's session on the server side (also across
+  restarts) and adds it to every request; the browser never holds a ThirtyFile session.
+  The account's password is the app's ``admin_password`` option (or the one generated on
+  the first start), which the user also uses for WebDAV, SFTP and confirmations. If it no
+  longer works (changed inside ThirtyFile), the proxy sets it back to the option's value
+  with ThirtyFile's own CLI; two-factor sign-in on this account is turned off likewise.
 * Sub-path: HTML, CSS and redirects are rewritten to the Ingress prefix, a small script
   (/__ha_ingress.js) points the app's own requests and links at the prefix, and the React
   Router gets the prefix as its basename.
@@ -29,8 +31,6 @@ import json
 import logging
 import os
 import re
-import secrets
-import string
 import sys
 from pathlib import Path
 
@@ -42,6 +42,10 @@ LISTEN_PORT = int(os.environ.get("TF_INGRESS_PORT", "8099"))
 ALLOWED_PEERS = set(os.environ.get("TF_INGRESS_ALLOWED", "172.30.32.2").split(","))
 STATE_DIR = Path(os.environ.get("TF_INGRESS_STATE", "/data/thirtyfile-ingress"))
 SECRET_FILE = STATE_DIR / "admin.secret"
+SESSION_FILE = STATE_DIR / "session"
+# Written by run.sh when the admin_password option changed: sign in with (or set) the new
+# password instead of reusing the saved session
+APPLY_PASSWORD = STATE_DIR / "apply-password"
 FOLDERS_MARKER = Path(os.environ.get("THIRTYFILE_DATA", "/data/thirtyfile")) / ".ha-folder-spaces"
 ACCOUNT = "admin"
 HA_FOLDERS = [
@@ -176,26 +180,40 @@ class SharedSession:
 
     def __init__(self, http: aiohttp.ClientSession):
         self.http = http
-        self.cookie: str | None = None
+        self.cookie: str | None = self.load_session()
         self.lock = asyncio.Lock()
-
-    @staticmethod
-    def new_password() -> str:
-        alphabet = string.ascii_letters + string.digits
-        return "".join(secrets.choice(alphabet) for _ in range(32))
 
     @staticmethod
     def read_secret() -> str:
         return SECRET_FILE.read_text().strip()
 
     @staticmethod
-    def write_secret(value: str) -> None:
+    def load_session() -> str | None:
+        try:
+            return SESSION_FILE.read_text().strip() or None
+        except OSError:
+            return None
+
+    @staticmethod
+    def save_session(value: str | None) -> None:
         STATE_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
-        tmp = SECRET_FILE.with_suffix(".tmp")
+        tmp = SESSION_FILE.with_suffix(".tmp")
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w") as f:
-            f.write(value)
-        os.replace(tmp, SECRET_FILE)
+            f.write(value or "")
+        os.replace(tmp, SESSION_FILE)
+
+    def remember(self, cookie: str | None) -> None:
+        if cookie and cookie != self.cookie:
+            self.cookie = cookie
+            self.save_session(cookie)
+
+    async def session_works(self, cookie: str) -> bool:
+        async with self.http.get(f"{UPSTREAM}/api/auth/me", headers={"Cookie": f"tf_session={cookie}"}) as r:
+            if r.status != 200:
+                return False
+            me = await r.json(content_type=None)
+            return me.get("username") == ACCOUNT and not me.get("must_change_password")
 
     async def _login(self, password: str) -> tuple[int, dict, str | None]:
         async with self.http.post(f"{UPSTREAM}/api/auth/login", json={"username": ACCOUNT, "password": password}) as r:
@@ -219,11 +237,17 @@ class SharedSession:
             password = self.read_secret()
             status, body, cookie = await self._login(password)
             if status == 200 and body.get("two_factor"):
-                log.warning("Two-factor sign-in was turned on for the shared '%s' account; turning it off so Ingress can sign in", ACCOUNT)
+                log.warning(
+                    "Two-factor sign-in is on for '%s', which the sidebar panel can't answer; turning it off. "
+                    "For two-factor sign-in, use another account for direct access.", ACCOUNT
+                )
                 await self._cli("reset-two-factor", ACCOUNT)
                 status, body, cookie = await self._login(password)
             if status != 200 or not cookie:
-                log.warning("The shared '%s' account's password was changed; resetting it so Ingress can sign in", ACCOUNT)
+                log.warning(
+                    "Setting the '%s' password to the app's admin_password (it was different). As with any "
+                    "password change, ThirtyFile signs that account out elsewhere and removes its app passwords", ACCOUNT
+                )
                 if not await self._cli("reset-password", ACCOUNT, stdin=password):
                     return None
                 status, body, cookie = await self._login(password)
@@ -231,20 +255,15 @@ class SharedSession:
                 log.error("Could not sign in as '%s' (HTTP %s)", ACCOUNT, status)
                 return None
             if body.get("must_change_password"):
-                # Set by reset-password: change it once more, to a new secret, so the app isn't
-                # stuck on "choose a new password"
-                fresh = self.new_password()
+                # Set by reset-password. Confirm the same password (from the app option) so the
+                # panel isn't stuck on "choose a new password"
                 async with self.http.put(
-                    f"{UPSTREAM}/api/auth/password", json={"current": password, "new": fresh}, headers={"Cookie": f"tf_session={cookie}"}
+                    f"{UPSTREAM}/api/auth/password", json={"current": password, "new": password}, headers={"Cookie": f"tf_session={cookie}"}
                 ) as r:
                     if r.status >= 300:
-                        log.error("Could not set the shared account's password (HTTP %s)", r.status)
+                        log.error("Could not confirm the '%s' password (HTTP %s): %s", ACCOUNT, r.status, (await r.text())[:200])
                         return None
-                self.write_secret(fresh)
-                status, body, cookie = await self._login(fresh)
-                if status != 200 or not cookie:
-                    return None
-            self.cookie = cookie
+            self.remember(cookie)
             log.info("Signed in to ThirtyFile as '%s' for Ingress", ACCOUNT)
             return cookie
 
@@ -347,9 +366,7 @@ async def handle(request: web.Request) -> web.StreamResponse:
         break
 
     async with upstream:
-        renewed = cookie_from(upstream)
-        if renewed:
-            shared.cookie = renewed
+        shared.remember(cookie_from(upstream))
         out_headers = {k: v for k, v in upstream.headers.items() if k.lower() not in DROP_RESPONSE}
         location = upstream.headers.get("Location")
         if location:
@@ -459,8 +476,19 @@ async def main() -> None:
             except aiohttp.ClientError:
                 pass
             await asyncio.sleep(1)
-        if await app["shared"].ensure():
-            await app["shared"].add_ha_folders()
+        shared: SharedSession = app["shared"]
+        # A session saved before the restart is reused while it still works, so the password
+        # is only needed now and then
+        changed = APPLY_PASSWORD.exists()
+        if changed or (shared.cookie and not await shared.session_works(shared.cookie)):
+            shared.cookie = None
+        elif shared.cookie:
+            log.info("Reusing the saved ThirtyFile session for Ingress")
+        if await shared.ensure():
+            if changed:
+                APPLY_PASSWORD.unlink(missing_ok=True)
+                log.info("The 'admin' account now uses the admin_password option")
+            await shared.add_ha_folders()
         if await self_check_quiet():
             log.info("Ingress rewrites match this ThirtyFile version")
 
