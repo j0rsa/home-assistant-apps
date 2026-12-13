@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.25.0
+
+- Update upstream from `3.24.4` to `3.25.0` ([compare](https://github.com/karanhudia/borg-ui/compare/v3.24.4...v3.25.0))
 ## 3.24.4
 
 - Update upstream from `3.24.3` to `3.24.4`
