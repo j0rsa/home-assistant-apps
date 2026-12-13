@@ -45,12 +45,14 @@ ports_description:
   8080/tcp: Direct web interface, WebDAV and API, with ThirtyFile's own sign-in (optional)
   2022/tcp: SFTP (also enable it in Control panel › General › Apps and protocols)
 options:
+  admin_password: ""
   trash_days: 30
   max_upload_mb: 0
   secure_cookie: false
   trust_proxy: ""
   log_level: info
 schema:
+  admin_password: password?
   trash_days: int(0,)
   max_upload_mb: int(0,)
   secure_cookie: bool

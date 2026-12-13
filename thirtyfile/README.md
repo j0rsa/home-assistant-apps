@@ -18,9 +18,9 @@ have on its own: running under the Home Assistant sidebar and signing you in aut
 ## Installation
 
 1. Add this repository to Home Assistant and install **ThirtyFile**.
-2. Start the app.
-3. Open **ThirtyFile** in the sidebar. You are signed in automatically; there is no password
-   to set or remember.
+2. Optionally set **Admin password** on the Configuration tab (see below).
+3. Start the app.
+4. Open **ThirtyFile** in the sidebar. You are signed in automatically.
 
 The sidebar panel is shown to Home Assistant administrators only, because it can read and
 change every Home Assistant folder.
@@ -55,19 +55,30 @@ the folder from the table.
 
 ## How signing in works
 
-Everyone who opens the sidebar panel uses the same ThirtyFile account, `admin`. Its password
-is created by the app and kept in the app's data; you never need it. Home Assistant already
-checked who you are, and only administrators see the panel.
+**The sidebar panel opens by itself.** Home Assistant already checked who you are (and only
+administrators see the panel), so the panel signs in to ThirtyFile's `admin` account without
+asking. **Sign out** in ThirtyFile does nothing in the panel.
 
-- **Sign out** in ThirtyFile does nothing in the panel: you stay signed in.
-- If someone changes the `admin` account's password or turns on two-factor sign-in for it
-  inside ThirtyFile, the app resets them the next time it signs in, so the panel keeps working.
-  To have accounts of your own (for WebDAV, phones or other people), create more users under
-  **Control panel › Users**.
+**Passwords stay for everything else.** The `admin` account's password is the **Admin
+password** option. You need it for:
+
+- confirming sensitive actions inside ThirtyFile (creating users, app passwords for WebDAV),
+- SFTP and direct sign-in on port 8080 (if you publish them).
+
+Leave the option empty and a password is created on the first start and printed once to this
+app's **Log** tab. Change it with the option, not inside ThirtyFile: the panel always signs in
+with the option's password and sets the account back to it if it differs. As with any password
+change in ThirtyFile, changing it signs `admin` out elsewhere and removes its app passwords,
+so create new ones afterwards.
+
+Two-factor sign-in can't be answered by the panel, so the app turns it off for `admin` if it
+gets turned on. For people who should use two-factor or their own password, create more users
+under **Control panel › Users** (each with their own WebDAV app passwords and SFTP sign-in).
 
 ## Configuration
 
 ```yaml
+admin_password: ""     # 'admin' account password (8+ characters); empty = generated, shown in the log once
 trash_days: 30         # 0 keeps deleted items forever
 max_upload_mb: 0       # 0 = no limit
 secure_cookie: false   # direct access only: true when reached over HTTPS
@@ -83,7 +94,8 @@ WebDAV, email) is configured in ThirtyFile's **Control panel** and kept by Thirt
 The sidebar panel needs no published port, and none is published by default. For WebDAV
 clients, phones, other devices or **share links** that people outside Home Assistant can
 open, publish port `8080` on the **Network** tab. That port uses ThirtyFile's own sign-in:
-create a user (or an app password for WebDAV) in the Control panel first. Then set **Site
+`admin` with the Admin password, or a user you created. WebDAV clients use an **app password**
+(account menu › App passwords), never the account password. Then set **Site
 URL** under Control panel › General to the address people should use, so share links point
 there rather than at Home Assistant.
 
@@ -100,7 +112,7 @@ General › Apps and protocols**.
 |---|---|
 | `/data/thirtyfile` | Database, settings, `secret.key` (encrypts saved passwords), thumbnails |
 | `/data/storage` | ThirtyFile's built-in storage: "My files", "All files" and team spaces |
-| `/data/thirtyfile-ingress` | The shared account's password, readable by the app only |
+| `/data/thirtyfile-ingress` | The `admin` password and the panel's session, readable by the app only |
 
 All of it is part of this app's backup (cold: the app is stopped briefly while it is backed
 up). Files you keep in the Home Assistant folders are backed up with those folders.
@@ -109,7 +121,7 @@ up). Files you keep in the Home Assistant folders are backed up with those folde
 
 ThirtyFile itself can't run under the sub-path the sidebar uses, so the app's Ingress proxy
 rewrites the page's links, points the app's requests at the sidebar's address and keeps the
-shared session on the server side. It only accepts connections from the Home Assistant
+panel's session on the server side. It only accepts connections from the Home Assistant
 Supervisor. Every image build checks that these rewrites still fit the bundled ThirtyFile
 version, so an update that would break the panel fails before it is published.
 

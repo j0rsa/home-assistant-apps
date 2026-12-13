@@ -1,5 +1,12 @@
 ---
 configuration:
+  admin_password:
+    name: Admin password
+    description: >-
+      Password of ThirtyFile's 'admin' account (at least 8 characters). The sidebar
+      panel signs in by itself; you need this for SFTP, direct sign-in and to confirm
+      actions inside ThirtyFile. Left empty, one is created and printed to this log
+      once. Change it here, not inside ThirtyFile.
   trash_days:
     name: Trash days
     description: Days deleted items stay in the trash. 0 keeps them forever.

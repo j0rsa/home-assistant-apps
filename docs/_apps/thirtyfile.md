@@ -10,7 +10,7 @@ architectures:
 ports: []
 faq:
   - q: "Do I need a password?"
-    a: "No. The sidebar panel signs you in automatically with a shared ThirtyFile account whose password the app manages. Only Home Assistant administrators see the panel."
+    a: "Not for the sidebar panel: it signs in to ThirtyFile's admin account by itself, and only Home Assistant administrators see it. The admin password (the admin_password option, or the one printed to the log on the first start) is for SFTP, direct sign-in and confirming actions such as creating WebDAV app passwords."
   - q: "Where are my Home Assistant folders?"
     a: "On the first start the app adds /homeassistant, /share, /media, /backup, /ssl, /app_configs and /local_apps as spaces. They appear next to My files. A removed one can be added again under Control panel › Spaces › New folder space."
   - q: "How do I use WebDAV or share links with people outside Home Assistant?"
@@ -54,6 +54,7 @@ All are read-write and added as spaces on the first start. Deleted items go to a
 ## Configuration
 
 ```yaml
+admin_password: ""     # admin password for SFTP/direct sign-in/confirmations; empty = generated, in the log
 trash_days: 30
 max_upload_mb: 0
 secure_cookie: false   # direct access behind HTTPS only
@@ -66,12 +67,13 @@ log_level: info
 | Way in | How |
 |--------|-----|
 | Sidebar panel | Home Assistant administrators, signed in automatically |
-| Direct web, WebDAV, share links (optional) | Publish port 8080; ThirtyFile's own sign-in |
-| SFTP (optional) | Publish port 2022 and enable SFTP in the Control panel |
+| Direct web, share links (optional) | Publish port 8080; `admin` with the admin password, or your own users |
+| WebDAV (optional) | Port 8080, `/dav/`, with an app password |
+| SFTP (optional) | Publish port 2022 and enable SFTP in the Control panel; account password |
 
 ## Data and backups
 
-ThirtyFile's database, settings, `secret.key`, its own storage ("My files", "All files") and the shared account's password are in the app's `/data` and part of its backup (cold). Files in the Home Assistant folders are backed up with those folders.
+ThirtyFile's database, settings, `secret.key`, its own storage ("My files", "All files") and the panel's session are in the app's `/data` and part of its backup (cold). Files in the Home Assistant folders are backed up with those folders.
 
 ## Support
 

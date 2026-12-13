@@ -12,23 +12,40 @@ export THIRTYFILE_DATA=/data/thirtyfile
 export THIRTYFILE_STORAGE=/data/storage
 mkdir -p "${THIRTYFILE_DATA}" "${THIRTYFILE_STORAGE}"
 
-# The shared account the sidebar panel signs in as ("admin") gets a password only this app
-# knows, kept in /data. On the first start ThirtyFile creates the account with it; later the
-# Ingress proxy signs in with it (and repairs it if it was changed in ThirtyFile).
+# The sidebar panel signs in as "admin" by itself. That account's password is the
+# admin_password option: the user also uses it for SFTP, direct sign-in and to confirm
+# actions inside ThirtyFile (new users, app passwords for WebDAV). Without the option, one
+# is generated once and printed to this log. The Ingress proxy reads it from /data and,
+# should the password be changed inside ThirtyFile, sets it back to this value.
 SECRET_DIR=/data/thirtyfile-ingress
 SECRET_FILE="${SECRET_DIR}/admin.secret"
 mkdir -p "${SECRET_DIR}"
 chmod 700 "${SECRET_DIR}"
-if [[ ! -s "${SECRET_FILE}" ]]; then
+if bashio::config.has_value 'admin_password'; then
+    ADMIN_PASSWORD=$(bashio::config 'admin_password')
+    if (( ${#ADMIN_PASSWORD} < 8 )); then
+        bashio::exit.nok "admin_password must be at least 8 characters"
+    fi
+    if [[ -s "${SECRET_FILE}" && "$(cat "${SECRET_FILE}")" != "${ADMIN_PASSWORD}" ]]; then
+        bashio::log.info "admin_password changed; the 'admin' account will use the new password"
+        # Tells the Ingress proxy to apply it instead of reusing its saved session
+        touch "${SECRET_DIR}/apply-password"
+    fi
+elif [[ -s "${SECRET_FILE}" ]]; then
+    ADMIN_PASSWORD=$(cat "${SECRET_FILE}")
+else
     # Finite input, so no SIGPIPE trips pipefail
-    SECRET=$(head -c 64 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')
-    printf '%s' "${SECRET:0:32}" > "${SECRET_FILE}"
-    chmod 600 "${SECRET_FILE}"
+    ADMIN_PASSWORD=$(head -c 48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9')
+    ADMIN_PASSWORD="${ADMIN_PASSWORD:0:16}"
+    bashio::log.warning "Created the password of ThirtyFile's 'admin' account: ${ADMIN_PASSWORD}"
+    bashio::log.warning "You only need it for SFTP, direct sign-in and confirmations; set admin_password to choose your own."
 fi
+printf '%s' "${ADMIN_PASSWORD}" > "${SECRET_FILE}"
+chmod 600 "${SECRET_FILE}"
 if [[ ! -e "${THIRTYFILE_DATA}/drive.db" ]]; then
-    THIRTYFILE_ADMIN_PASSWORD=$(cat "${SECRET_FILE}")
-    export THIRTYFILE_ADMIN_PASSWORD
+    export THIRTYFILE_ADMIN_PASSWORD="${ADMIN_PASSWORD}"
 fi
+unset ADMIN_PASSWORD
 
 THIRTYFILE_TRASH_DAYS=$(bashio::config 'trash_days')
 THIRTYFILE_MAX_UPLOAD_MB=$(bashio::config 'max_upload_mb')
