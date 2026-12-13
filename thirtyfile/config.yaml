@@ -5,8 +5,9 @@ slug: thirtyfile
 description: |
   ThirtyFile
 
-  Self-hosted file manager that looks and works like Windows File Explorer, in
-  your browser: tabs, folder tree, share links, WebDAV, SFTP and Office previews.
+  Self-hosted file manager that looks and works like Windows File Explorer, with
+  every Home Assistant folder in the sidebar: tabs, folder tree, share links,
+  trash and version history, WebDAV, SFTP and Office previews.
 url: https://github.com/ThirtyFile/ThirtyFile
 arch:
   - aarch64
@@ -17,8 +18,17 @@ startup: services
 boot: auto
 udev: false
 backup: cold
-# Every main Home Assistant folder, read-write (like File Browser Quantum). On the first
-# start each one is added to ThirtyFile as a space ("drive") owned by the admin.
+# Sidebar panel through Ingress, signed in automatically (shared ThirtyFile account).
+# Admins only: the panel can read and change every Home Assistant folder.
+ingress: true
+ingress_port: 8099
+ingress_stream: true
+panel_icon: mdi:folder-multiple
+panel_title: ThirtyFile
+panel_admin: true
+watchdog: http://[HOST]:[PORT:8080]/api/health
+# Every main Home Assistant folder, read-write (like File Browser Quantum). Each one is
+# added to ThirtyFile as a space ("drive") of the shared account.
 map:
   - homeassistant_config:rw
   - share:rw
@@ -27,23 +37,20 @@ map:
   - ssl:rw
   - all_app_configs:rw
   - local_apps:rw
-webui: http://[HOST]:[PORT:8080]/
-watchdog: http://[HOST]:[PORT:8080]/api/health
+# Direct access is off by default; Ingress needs no published port.
 ports:
-  8080/tcp: 8088
+  8080/tcp: null
   2022/tcp: null
 ports_description:
-  8080/tcp: Web interface, WebDAV and API (ThirtyFile's own sign-in)
+  8080/tcp: Direct web interface, WebDAV and API, with ThirtyFile's own sign-in (optional)
   2022/tcp: SFTP (also enable it in Control panel › General › Apps and protocols)
 options:
-  admin_password: ""
   trash_days: 30
   max_upload_mb: 0
   secure_cookie: false
   trust_proxy: ""
   log_level: info
 schema:
-  admin_password: password?
   trash_days: int(0,)
   max_upload_mb: int(0,)
   secure_cookie: bool

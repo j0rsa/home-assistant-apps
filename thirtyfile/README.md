@@ -1,32 +1,35 @@
 # ThirtyFile
 
-Self-hosted file manager that looks and works like Windows File Explorer, in your browser.
+Self-hosted file manager that looks and works like Windows File Explorer, in the Home
+Assistant sidebar.
 
 ![Supports aarch64 Architecture][aarch64-shield]
 ![Supports amd64 Architecture][amd64-shield]
 
 [ThirtyFile](https://github.com/ThirtyFile/ThirtyFile) gives you tabs, a folder tree, drag
-and drop and right-click menus for every Home Assistant folder, plus share links (password,
-expiry, download limit), WebDAV, SFTP, Office previews, a trash and version history, and
-sign-in with two-factor or single sign-on. It is meant as a replacement for File Browser
+and drop and right-click menus for every Home Assistant folder, plus a trash and version
+history, Office previews, WebDAV and SFTP. It is meant as a replacement for File Browser
 Quantum.
 
 This app runs the official ThirtyFile server binary (pinned by version and digest) on the
-Home Assistant base image.
+Home Assistant base image, behind a small Ingress proxy that adds what ThirtyFile doesn't
+have on its own: running under the Home Assistant sidebar and signing you in automatically.
 
 ## Installation
 
 1. Add this repository to Home Assistant and install **ThirtyFile**.
-2. Optionally set **Admin password** on the Configuration tab (used on the first start only).
-3. Start the app and click **Open Web UI** (port `8088` by default).
-4. Sign in as `admin`. Without an admin password, a random one is created and printed to
-   this app's **Log** tab on the first start. Change it right after signing in.
+2. Start the app.
+3. Open **ThirtyFile** in the sidebar. You are signed in automatically; there is no password
+   to set or remember.
+
+The sidebar panel is shown to Home Assistant administrators only, because it can read and
+change every Home Assistant folder.
 
 ## Your Home Assistant folders
 
 All main Home Assistant folders are mapped read-write. On the first start the app adds each
-of them to ThirtyFile as a space owned by `admin`, so they show up next to "My files" like
-drives in File Explorer:
+of them to ThirtyFile as a space, so they show up next to "My files" like drives in File
+Explorer:
 
 | Space | Folder | Contents |
 |---|---|---|
@@ -41,25 +44,55 @@ drives in File Explorer:
 Changes made in ThirtyFile are made in the folder itself. Deleted items go to a hidden
 `.thirtyfile-trash` folder in that folder and can be restored until the trash is emptied or
 `trash_days` pass. ThirtyFile also keeps a small `.thirtyfile-space` marker (and, when used,
-`.thirtyfile-versions` and `.thirtyfile-journal`) there. To share a folder with other
-users, add them as members of its space.
+`.thirtyfile-versions` and `.thirtyfile-journal`) there.
 
-If you remove a space, add it again under **Control panel › Spaces › New folder space**
-with the folder from the table.
+Files changed outside ThirtyFile (by Home Assistant, Samba or another app) show up within
+seconds; a file that is still being written appears once it has stopped changing. **Check
+for changes** on a space refreshes it at once.
+
+If you remove a space, add it again under **Control panel › Spaces › New folder space** with
+the folder from the table.
+
+## How signing in works
+
+Everyone who opens the sidebar panel uses the same ThirtyFile account, `admin`. Its password
+is created by the app and kept in the app's data; you never need it. Home Assistant already
+checked who you are, and only administrators see the panel.
+
+- **Sign out** in ThirtyFile does nothing in the panel: you stay signed in.
+- If someone changes the `admin` account's password or turns on two-factor sign-in for it
+  inside ThirtyFile, the app resets them the next time it signs in, so the panel keeps working.
+  To have accounts of your own (for WebDAV, phones or other people), create more users under
+  **Control panel › Users**.
 
 ## Configuration
 
 ```yaml
-admin_password: ""     # first start only; empty = random password in the log
 trash_days: 30         # 0 keeps deleted items forever
 max_upload_mb: 0       # 0 = no limit
-secure_cookie: false   # true when reached over HTTPS (reverse proxy / tunnel)
-trust_proxy: ""        # addresses of that reverse proxy, e.g. 172.30.32.0/23
+secure_cookie: false   # direct access only: true when reached over HTTPS
+trust_proxy: ""        # direct access only: addresses of that reverse proxy
 log_level: info        # error | warn | info | debug | trace
 ```
 
 Everything else (users, spaces, share links, storage locations, single sign-on, SFTP,
 WebDAV, email) is configured in ThirtyFile's **Control panel** and kept by ThirtyFile.
+
+## Direct access, WebDAV and share links (optional)
+
+The sidebar panel needs no published port, and none is published by default. For WebDAV
+clients, phones, other devices or **share links** that people outside Home Assistant can
+open, publish port `8080` on the **Network** tab. That port uses ThirtyFile's own sign-in:
+create a user (or an app password for WebDAV) in the Control panel first. Then set **Site
+URL** under Control panel › General to the address people should use, so share links point
+there rather than at Home Assistant.
+
+To reach it from outside your home, put it behind HTTPS (for example a reverse proxy or
+Cloudflare Tunnel app), turn on `secure_cookie` and set `trust_proxy` to the proxy's address.
+Don't port-forward plain HTTP.
+
+SFTP (port `2022`) is off by default: publish the port and turn on SFTP in **Control panel ›
+General › Apps and protocols**.
 
 ## Where ThirtyFile keeps its own data
 
@@ -67,27 +100,20 @@ WebDAV, email) is configured in ThirtyFile's **Control panel** and kept by Thirt
 |---|---|
 | `/data/thirtyfile` | Database, settings, `secret.key` (encrypts saved passwords), thumbnails |
 | `/data/storage` | ThirtyFile's built-in storage: "My files", "All files" and team spaces |
+| `/data/thirtyfile-ingress` | The shared account's password, readable by the app only |
 
-Both are part of this app's backup (cold: the app is stopped briefly while it is backed up).
-Files you keep in the Home Assistant folders are backed up with those folders.
+All of it is part of this app's backup (cold: the app is stopped briefly while it is backed
+up). Files you keep in the Home Assistant folders are backed up with those folders.
 
-## Access and security
+## How the sidebar panel works
 
-- ThirtyFile can read and change everything in the folders above, including the Home
-  Assistant configuration, backups and certificates. Treat the `admin` account accordingly:
-  a strong password, two-factor sign-in, and only add other people to the spaces they need.
-- The web interface, API and WebDAV are on port `8088` and are protected by ThirtyFile's
-  own sign-in. There is no sidebar panel: ThirtyFile can't be served under a sub-path (which
-  Ingress needs) and doesn't allow being embedded in another site. Use **Open Web UI** or a
-  bookmark.
-- To reach it from outside your home, put it behind HTTPS (for example a reverse proxy or
-  Cloudflare Tunnel app), then turn on `secure_cookie` and set `trust_proxy` to the proxy's
-  address. Don't port-forward plain HTTP.
-- WebDAV clients sign in with an **app password** (account menu › App passwords), never the
-  account password.
-- SFTP (port `2022`) is off by default: publish the port on the Network tab and turn on
-  SFTP in **Control panel › General › Apps and protocols**.
-- The server runs as root inside the container, as the Home Assistant folders belong to root.
+ThirtyFile itself can't run under the sub-path the sidebar uses, so the app's Ingress proxy
+rewrites the page's links, points the app's requests at the sidebar's address and keeps the
+shared session on the server side. It only accepts connections from the Home Assistant
+Supervisor. Every image build checks that these rewrites still fit the bundled ThirtyFile
+version, so an update that would break the panel fails before it is published.
+
+The server runs as root inside the container, as the Home Assistant folders belong to root.
 
 Upstream licence: Apache-2.0. The notices of the bundled libraries are kept in the image
 under `/usr/share/licenses/thirtyfile/`. Source: <https://github.com/ThirtyFile/ThirtyFile>.

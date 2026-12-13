@@ -1,11 +1,5 @@
 ---
 configuration:
-  admin_password:
-    name: Admin password
-    description: >-
-      Password of the admin account, used on the first start only. Left empty, a
-      random one is created and printed to this app's log. Change it in ThirtyFile
-      after signing in; changing it here later has no effect.
   trash_days:
     name: Trash days
     description: Days deleted items stay in the trash. 0 keeps them forever.
@@ -15,19 +9,21 @@ configuration:
   secure_cookie:
     name: Secure cookie (HTTPS)
     description: >-
-      Turn on when ThirtyFile is reached over HTTPS, for example through a reverse
-      proxy or Cloudflare Tunnel.
+      Only for direct access (port 8080): turn on when ThirtyFile is reached over
+      HTTPS, for example through a reverse proxy or Cloudflare Tunnel.
   trust_proxy:
     name: Trusted reverse proxy
     description: >-
-      Addresses of a reverse proxy in front of ThirtyFile whose X-Forwarded headers
-      are believed, for example 172.30.32.0/23 for apps on this Home Assistant, or
-      true for every private address. Leave empty without a proxy.
+      Only for direct access (port 8080): addresses of a reverse proxy in front of
+      ThirtyFile whose X-Forwarded headers are believed, for example
+      172.30.32.0/23 for apps on this Home Assistant. Leave empty otherwise.
   log_level:
     name: Log level
-    description: How much ThirtyFile writes to the log.
+    description: How much ThirtyFile and its Ingress proxy write to the log.
 network:
-  8080/tcp: Web interface, WebDAV and API, protected by ThirtyFile's own sign-in.
+  8080/tcp: >-
+    Optional direct access (web interface, WebDAV, API, share links) with
+    ThirtyFile's own sign-in. Not needed for the sidebar panel.
   2022/tcp: >-
     SFTP. Also turn on SFTP in ThirtyFile (Control panel › General › Apps and
     protocols). Leave disabled if you don't use it.
