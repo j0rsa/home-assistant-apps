@@ -17,10 +17,16 @@ startup: services
 boot: auto
 udev: false
 backup: cold
+# Every main Home Assistant folder, read-write (like File Browser Quantum). On the first
+# start each one is added to ThirtyFile as a space ("drive") owned by the admin.
 map:
+  - homeassistant_config:rw
   - share:rw
   - media:rw
-  - backup:ro
+  - backup:rw
+  - ssl:rw
+  - all_app_configs:rw
+  - local_apps:rw
 webui: http://[HOST]:[PORT:8080]/
 watchdog: http://[HOST]:[PORT:8080]/api/health
 ports:
@@ -31,7 +37,6 @@ ports_description:
   2022/tcp: SFTP (also enable it in Control panel › General › Apps and protocols)
 options:
   admin_password: ""
-  storage_path: /share/thirtyfile
   trash_days: 30
   max_upload_mb: 0
   secure_cookie: false
@@ -39,7 +44,6 @@ options:
   log_level: info
 schema:
   admin_password: password?
-  storage_path: str
   trash_days: int(0,)
   max_upload_mb: int(0,)
   secure_cookie: bool

@@ -3,14 +3,9 @@ configuration:
   admin_password:
     name: Admin password
     description: >-
-      Password of the admin account, used on the first start only. Left empty,
-      ThirtyFile creates a random one and prints it to this app's log. Change it
-      in ThirtyFile after signing in; changing it here later has no effect.
-  storage_path:
-    name: Storage folder
-    description: >-
-      Where your files are kept, as ordinary folders (company, teams, users). Must
-      be under /share or /media.
+      Password of the admin account, used on the first start only. Left empty, a
+      random one is created and printed to this app's log. Change it in ThirtyFile
+      after signing in; changing it here later has no effect.
   trash_days:
     name: Trash days
     description: Days deleted items stay in the trash. 0 keeps them forever.

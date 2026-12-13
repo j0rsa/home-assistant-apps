@@ -51,7 +51,8 @@ Turn Home Assistant folders into a browser file server with uploads, WebDAV, and
 
 #### [ThirtyFile](/apps/thirtyfile/)
 A file manager that looks and works like Windows File Explorer, in your browser.
-- Tabs, folder tree, drag and drop and right-click menus for share and media
+- Read-write access to every Home Assistant folder, each shown as a drive
+- Tabs, folder tree, drag and drop and right-click menus
 - Share links with password, expiry and download limit
 - WebDAV and SFTP; Office previews and version history
 - Own sign-in with two-factor and single sign-on
