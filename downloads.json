@@ -1354,5 +1354,97 @@
    "aarch64": 15,
    "amd64": 54
   }
+ },
+ "2026-12-14": {
+  "airang": {
+   "aarch64": 10,
+   "amd64": 28
+  },
+  "borgui": {
+   "aarch64": 88,
+   "amd64": 50
+  },
+  "copyparty": {
+   "aarch64": 81,
+   "amd64": 78
+  },
+  "course-watch": {
+   "aarch64": 12,
+   "amd64": 6
+  },
+  "gitea-mirror": {
+   "aarch64": 117,
+   "amd64": 111
+  },
+  "go-socks5-proxy": {
+   "aarch64": 5,
+   "amd64": 1
+  },
+  "hailo-daemon": {
+   "aarch64": 1
+  },
+  "hev-socks5-tproxy": {
+   "aarch64": 6,
+   "amd64": 16
+  },
+  "litellm": {
+   "aarch64": 157,
+   "amd64": 256
+  },
+  "netmaker-client": {
+   "aarch64": 32,
+   "amd64": 10
+  },
+  "netmaker-controller": {
+   "aarch64": 38,
+   "amd64": 23
+  },
+  "netmaker-ui": {
+   "aarch64": 24,
+   "amd64": 25
+  },
+  "ollama": {
+   "aarch64": 58,
+   "amd64": 70
+  },
+  "open-webui": {
+   "aarch64": 86,
+   "amd64": 71
+  },
+  "printguard": {
+   "aarch64": 22,
+   "amd64": 14
+  },
+  "qdrant": {
+   "aarch64": 1,
+   "amd64": 12
+  },
+  "rustfs": {
+   "aarch64": 24,
+   "amd64": 14
+  },
+  "sni-socket": {
+   "aarch64": 7,
+   "amd64": 10
+  },
+  "sniproxy": {
+   "aarch64": 23,
+   "amd64": 14
+  },
+  "vk-turn-proxy": {
+   "aarch64": 24,
+   "amd64": 20
+  },
+  "wyoming-hailo-whisper": {
+   "aarch64": 66
+  },
+  "xray": {
+   "aarch64": 32,
+   "amd64": 84
+  },
+  "xray-configurator": {
+   "aarch64": 15,
+   "amd64": 59
+  }
  }
 }
