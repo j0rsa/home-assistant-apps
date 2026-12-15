@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.84.1
+
+- Update upstream from `v3.82.0` to `v3.84.1` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.82.0...v3.84.1))
+- Upstream v3.83.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.83.0))
+- Turn off email and password login** (#787, thanks @alex289). Where everyone signs in through SSO, `AUTH_DISABLE_PASSWORD_LOGIN=true` now turns off email and password sign-in: the login page shows only SSO, or a note to sign in through the reverse proxy when header authentication is the only other way in, and the server refuses password sign-in, sign-up and password resets. So nobody gets locked out, it takes effect only once an account exists and an SSO provider or header authentication is on, and **Configuration > Access** says when it is waiting for that. Unset it and restart to get password login back.
+- Move and Review and move blocked mirrors whose source was renamed or transferred** (#788, thanks @tiennm99). The mirror kept pulling from the old address, so a move found no mirror of the new one. A mirror at the recorded place is now taken as the repository's when the source says its old address is still the same repository, for GitHub, GitLab, Gitea and Forgejo sources. When another repository has taken the old name, the mirror is left alone.
+- Refresh sizes read every issue and comment of every mirror each time** (#785, thanks @zwimer and @tiennm99). To count attachments it listed all the issues and comments of each repository that copies uploads on every run, thousands of requests on large ones that looked like syncs at `debug`. Now it lists them only for repositories it has not measured yet, and after that each copy a sync makes adds itself to the totals. Refresh sizes' log lines, its requests included, start with `[Storage]`.
+- No database migrations.
+- Upstream v3.84.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.84.0))
+- Larger pages when Gitea allows them** (#784, thanks @zwimer). Gitea Mirror asked Gitea and Forgejo for 50 items per page, their default limit, even where an admin had raised `MAX_RESPONSE_ITEMS` in `app.ini`. It now reads each server's limit and pages by it, up to 1000, on the destination and on Gitea and Forgejo sources. Gitea pages by offset, so pages far into a long list are the slow ones, and larger pages mean fewer of them.
+- Fewer requests per issue**. Each new issue and pull request was searched for on the destination before it was created, and a new issue's comments were read back from Gitea before its comments were added, though it has none. Both now happen only where they can find something, two requests fewer for each new issue and pull request on a first mirror. With a Gitea or Forgejo source, the comments of a sync's issues are read in one listing of the repository's comments instead of one request per issue, whenever that takes fewer requests.
+- Sizes in decimal units** (#791, thanks @zwimer). Sizes counted 1,048,576 bytes to the MB, and the Storage page showed KiB, MiB and GiB. Every size you see or type now counts a million bytes to the MB: the Storage page, **Largest file**, **Remove copies over N MB**, the starred repositories' size limit and the log. The default **Largest file** of 25 MB now stops at 25,000,000 bytes instead of 26,214,400; copies already made stay. Storage page numbers read about 5% higher in MB and 7% in GB for the same data. Gitea's own `MAX_SIZE` is still read the way Gitea counts it.
+- LIVE stays on** (#792, thanks @zwimer). The LIVE switch in the header turned itself off whenever the tab was closed. The browser now remembers it until you switch it off.
+- No database migrations.
+- Upstream v3.84.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.84.1))
+- A failed page is tried once more** (#784, thanks @zwimer). With the larger pages of v3.84.0, a busy Gitea can take a page close to a proxy's timeout, and a page that failed stopped that step for the repository until the next sync. A page from the destination or from a Gitea or Forgejo source that times out, loses its connection or gets a server error is now read again after 10 seconds. Pages from Gitea and Forgejo sources also get a minute to answer instead of 30 seconds.
+- No database migrations.
 ## 3.82.0
 
 - Update upstream from `v3.78.4` to `v3.82.0` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.78.4...v3.82.0))
