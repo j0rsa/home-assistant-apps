@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.113.5
+
+- Update upstream from `1.113.4` to `1.113.5` ([compare](https://github.com/BerriAI/litellm/compare/v1.113.4...v1.113.5))
+- Upstream v1.113.5 ([notes](https://github.com/BerriAI/litellm/releases/tag/v1.113.5))
+- Cost tracking and pricing:** Set `use_spend_logs_ledger: true` to keep every request on the SpendLogs ledger (#58604) Also in [1.112.7](https://github.com/BerriAI/litellm/releases/tag/v1.112.7)
+- Caching:** Fixed Azure Redis with AKS Workload Identity and a client ID, so every worker sees the same cached keys (#58394) Also in [1.112.7](https://github.com/BerriAI/litellm/releases/tag/v1.112.7)
+- Routing and fallbacks:** Added `silent_model` mirroring for `/v1/messages` and `/v1/responses`, not only `/v1/chat/completions` (#57357)
+- Routing and fallbacks:** Fixed `silent_model` mirrors dropping the primary deployment's `store: false` (#58119)
+- Cost tracking and pricing:** Changed spend tracking back to the spend queues for Python-served requests, unless `use_spend_logs_ledger: true` (#58604) Also in [1.112.7](https://github.com/BerriAI/litellm/releases/tag/v1.112.7)
+- Keys, teams and auth:** Fixed 401 on new virtual keys and startup failures behind transaction poolers like PgBouncer, broken since v1.112.0 (#56466, #58069) Also in [1.112.7](https://github.com/BerriAI/litellm/releases/tag/v1.112.7)
+- Deployment:** Changed the proxy to refuse to start when its Rust database pool cannot connect, instead of failing every virtual key (#56427) Also in [1.112.7](https://github.com/BerriAI/litellm/releases/tag/v1.112.7)
+- Deployment:** Changed the database pool to give up on a silent connect after 5s, set `database_connect_timeout: 0` for the old wait (#56443) Also in [1.112.7](https://github.com/BerriAI/litellm/releases/tag/v1.112.7)
 ## 1.113.4
 
 - Update upstream from `1.113.3` to `1.113.4` ([compare](https://github.com/BerriAI/litellm/compare/v1.113.3...v1.113.4))
