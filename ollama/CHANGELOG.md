@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.40.23
+
+- Update upstream from `0.40.22` to `0.40.23` ([compare](https://github.com/ollama/ollama/compare/v0.40.22...v0.40.23))
+- Upstream v0.40.23 ([notes](https://github.com/ollama/ollama/releases/tag/v0.40.23))
+- Faster Qwen4, Qwen3.8 Flash Next, Qwen 3.6 and Qwen 3.5 on Apple silicon by [@dhiltgen](https://github.com/dhiltgen) in [#20340](https://github.com/ollama/ollama/pull/20340), [#20342](https://github.com/ollama/ollama/pull/20342) and [#20343](https://github.com/ollama/ollama/pull/20343)
+- GGUF models now report an error when a reply is cut off, instead of showing it as complete by [@milennalim](https://github.com/milennalim) in [#20107](https://github.com/ollama/ollama/pull/20107)
+- Better tool calling with Nemotron Bolt models by [@pdevine](https://github.com/pdevine) in [#20464](https://github.com/ollama/ollama/pull/20464)
+- SDKs generated from the OpenAPI spec now include timing and token counts for chat streams by [@ltianyi992](https://github.com/ltianyi992) in [#16218](https://github.com/ollama/ollama/pull/16218)
+- New docs for audio transcription, Teams and API error codes by [@anra8571](https://github.com/anra8571) in [#20369](https://github.com/ollama/ollama/pull/20369), [#20395](https://github.com/ollama/ollama/pull/20395) and [#20368](https://github.com/ollama/ollama/pull/20368)
+- Updated MLX and llama.cpp by [@dhiltgen](https://github.com/dhiltgen) in [#20488](https://github.com/ollama/ollama/pull/20488) and [#20489](https://github.com/ollama/ollama/pull/20489)
+- @ltianyi992 made their first contribution in https://github.com/ollama/ollama/pull/16218
 ## 0.40.22
 
 - Update upstream from `0.40.19` to `0.40.22` ([compare](https://github.com/ollama/ollama/compare/v0.40.19...v0.40.22))
