@@ -1,6 +1,6 @@
 ---
 name: LiteLLM
-version: 1.113.5
+version: 1.114.0
 slug: litellm
 description: |
   LiteLLM Proxy Server
