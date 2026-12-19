@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.114.1
+
+- Update upstream from `1.114.0` to `1.114.1` ([compare](https://github.com/BerriAI/litellm/compare/v1.114.0...v1.114.1))
+- Upstream v1.114.1 ([notes](https://github.com/BerriAI/litellm/releases/tag/v1.114.1))
+- MCP:** Add your identity provider's host to `user_url_allowed_hosts` if MCP OAuth sign-in uses an internal address (#59548)
+- MCP:** If the gateway reaches the internet only through an HTTP proxy, set `litellm_settings.user_url_validation: false` (#59548)
+- MCP:** Set `token_url` or `registration_url` to the final URL if your OAuth token or registration URL redirects (#59548)
+- MCP:** Set the base URL or allowlist the host for OpenAPI-based MCP tools that call an internal or redirecting API (#59548)
+- MCP:** `litellm_settings.user_url_validation: false` restores the old MCP behavior but turns off all outbound URL checks (#59548)
+- Guardrails:** Read plain dict values in custom code guardrails, or set `full_request_metadata: true` on the guardrail (#59548)
+- Cost tracking and pricing:** Set `general_settings.bill_all_guardrail_entries_on_failure: true` to bill custom guardrail costs on failures (#59548)
+- Keys, teams and auth:** Send a `Content-Type` that matches the request body, mislabeled requests can now get 401 or 403 (#59548)
+- MCP:** Changed OAuth token and registration requests to reach internal addresses only when allowlisted (#59548)
+- MCP:** Changed OAuth token and registration requests to stop following redirects (#59548)
+- MCP:** Changed OpenAPI tool calls to stop following redirects to another host (#59548)
+- Guardrails:** Changed custom code guardrails to receive plain values, and `user_api_key_auth` is no longer passed (#59548)
+- Cost tracking and pricing:** Changed failed requests to leave out custom guardrail costs unless `bill_all_guardrail_entries_on_failure` is on (#59548)
+- Keys, teams and auth:** Fixed key settings not applying to requests whose `Content-Type` does not match the body (#59548)
+- Other:** Fixed JSON request bodies sent as UTF-16 failing with a 400 error (#59548)
+- Logging and observability:** Fixed spend log rows with a wrongly typed field being dropped, the field is now left empty (#59548)
+- Other providers:** Fixed Fireworks calls on `/v1/messages`, `generateContent` and Interactions dropping the FireRouter response headers (#59339) Also in [1.112.9](https://github.com/BerriAI/litellm/releases/tag/v1.112.9), [1.113.7](https://github.com/BerriAI/litellm/releases/tag/v1.113.7)
+- Deployment:** Fixed proxy startup failing with `TypeError: NoneType takes no arguments` without `a2a-sdk`, broken since v1.114.0 (#57905)
 ## 1.114.0
 
 - Update upstream from `1.113.5` to `1.114.0` ([compare](https://github.com/BerriAI/litellm/compare/v1.113.5...v1.114.0))

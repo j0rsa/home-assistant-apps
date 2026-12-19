@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.40.24
+
+- Update upstream from `0.40.23` to `0.40.24` ([compare](https://github.com/ollama/ollama/compare/v0.40.23...v0.40.24))
+- Upstream v0.40.24 ([notes](https://github.com/ollama/ollama/releases/tag/v0.40.24))
+- Clef 2 now runs on Windows and Linux by [@dhiltgen](https://github.com/dhiltgen) in [#20602](https://github.com/ollama/ollama/pull/20602)
+- `ollama launch pi` now sets up Pi through the Ollama plugin by [@hoyyeva](https://github.com/hoyyeva) in [#19798](https://github.com/ollama/ollama/pull/19798)
+- More reliable tool calling through the OpenAI-compatible API by [@Sampsonyu](https://github.com/Sampsonyu) in [#20564](https://github.com/ollama/ollama/pull/20564) and [@milennalim](https://github.com/milennalim) in [#20587](https://github.com/ollama/ollama/pull/20587)
+- Qwen models no longer return an error when a reply contains a malformed tool call and no tools were requested by [@jaingaurav](https://github.com/jaingaurav) in [#20597](https://github.com/ollama/ollama/pull/20597)
+- Fixed a crash when loading Qwen4 with a draft model on Apple silicon by [@jaingaurav](https://github.com/jaingaurav) in [#20592](https://github.com/ollama/ollama/pull/20592)
+- Better memory tracking on macOS by [@Lanqiao-Luca](https://github.com/Lanqiao-Luca) in [#19897](https://github.com/ollama/ollama/pull/19897)
+- Updated dependencies by [@pdevine](https://github.com/pdevine) in [#20635](https://github.com/ollama/ollama/pull/20635)
+- @Sampsonyu made their first contribution in https://github.com/ollama/ollama/pull/20564
+- @Lanqiao-Luca made their first contribution in https://github.com/ollama/ollama/pull/19897
+- @jayd609 made their first contribution in https://github.com/ollama/ollama/pull/20606
 ## 0.40.23
 
 - Update upstream from `0.40.22` to `0.40.23` ([compare](https://github.com/ollama/ollama/compare/v0.40.22...v0.40.23))
