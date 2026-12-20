@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.114.2
+
+- Update upstream from `1.114.1` to `1.114.2` ([compare](https://github.com/BerriAI/litellm/compare/v1.114.1...v1.114.2))
+- Upstream v1.114.2 ([notes](https://github.com/BerriAI/litellm/releases/tag/v1.114.2))
+- Cost tracking and pricing:** Set `LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION=true` or `LITELLM_ENABLE_EXPERIMENTAL_PROMPT_CACHE_ALERTS=true` to keep using either feature (#59822)
+- Vertex AI and Gemini:** Changed Gemini request handling to read model behavior from `gemini_` cost map flags before the model name (#59507)
+- Cost tracking and pricing:** Changed spend reconciliation and prompt cache alerts to stay off unless their `LITELLM_ENABLE_EXPERIMENTAL_*` flag is on (#59822)
+- Keys, teams and auth:** Added `scim_settings.attribute_mapping.userName: user_id` so Entra SCIM updates stop hitting `DuplicateTargetEntries` (#59809)
+- Keys, teams and auth:** Fixed `POST /customer/new` returning 422 when a customer has per-model `model_rpm_limit` or `model_tpm_limit`, broken since v1.114.1 (#59803)
 ## 1.114.1
 
 - Update upstream from `1.114.0` to `1.114.1` ([compare](https://github.com/BerriAI/litellm/compare/v1.114.0...v1.114.1))

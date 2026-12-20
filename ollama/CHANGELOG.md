@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.40.25
+
+- Update upstream from `0.40.24` to `0.40.25` ([compare](https://github.com/ollama/ollama/compare/v0.40.24...v0.40.25))
+- Upstream v0.40.25 ([notes](https://github.com/ollama/ollama/releases/tag/v0.40.25))
+- mlxrunner: draft the next block behind a lone verification by @jaingaurav in https://github.com/ollama/ollama/pull/20590
+- mlxrunner: add NemoChonk (Mistral 5) with quantized trunk import by @jaingaurav in https://github.com/ollama/ollama/pull/20649
+- cmd: skip opening a browser for signin on headless Linux by @BruceMacD in https://github.com/ollama/ollama/pull/20662
+- mlxrunner: tokenize message text that spells a control token as text by @jaingaurav in https://github.com/ollama/ollama/pull/20661
+- llama.cpp: version bump b13494 by @pdevine in https://github.com/ollama/ollama/pull/20676
+- Add muse-glimmer-1.5 by @pdevine in https://github.com/ollama/ollama/pull/20680
 ## 0.40.24
 
 - Update upstream from `0.40.23` to `0.40.24` ([compare](https://github.com/ollama/ollama/compare/v0.40.23...v0.40.24))

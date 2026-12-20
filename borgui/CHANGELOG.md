@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.4.14
+
+- Update upstream from `2.4.13` to `2.4.14` ([compare](https://github.com/karanhudia/borg-ui/compare/v2.4.13...v2.4.14))
+- Release 2.4.14 ([notes](https://github.com/karanhudia/borg-ui/releases/tag/v2.4.14))
+- Restore checks**: coverage across every repository, where each check ran, a CSV verification report, and restored probe paths compared with the archive.
+- Personal notifications**: each user can set up their own notification services, with stale alerts and reports.
+- Security
+- GHSA-2mcq-c44x-83c2:** Apply configured proxy and origin settings, centralize forwarded-header trust, and bind access tokens to revocable server-side login sessions with an absolute lifetime. Personal access tokens and MCP calls cannot mint renewable browser sessions.
+- GHSA-8gwc-cvv6-gghw:** Bind OIDC transactions to the browser that started them, require explicit account confirmation before linking an identity, and reject cloud OAuth callbacks without matching, unused state. Protect HTTPS OIDC exchange cookies against sibling-subdomain injection.
+- GHSA-2hqc-jv89-6jvh:** Encrypt persisted agent-job credentials and legacy script password parameters, redact secrets from browser responses, migrate retained data, and remove credentials from finished job history.
+- Back up the application database and keep its existing encryption key before upgrading. Migrations must finish before the new version serves requests.
+- New login sessions expire after seven days by default (`SESSION_MAX_LIFETIME_MINUTES`). Tokens issued before this upgrade cannot refresh, so users may need to sign in again.
+- Restart any OIDC sign-in that was in progress. Linking an account now asks the signed-in user to confirm the returned identity.
+- `TRUSTED_PROXIES` now takes effect.** It had no effect before. With trusted-header authentication, a value that does not contain your proxy's address as Borg UI sees it refuses every request with 401 (`127.0.0.1` is wrong for a proxy in another container). Check it before upgrading. If sign-in fails, the log line "Proxy identity headers refused from an untrusted peer" names the address that connected. A blank value counts as not set.
+- `FORWARDED_ALLOW_IPS` is no longer read. Set `TRUSTED_PROXIES` to your proxy, or at least `PUBLIC_BASE_URL`, or Borg UI builds `http://` addresses behind an HTTPS proxy.
+- The migration protects the current database. Older exports and backups can still hold plaintext credentials; rotate them where appropriate.
+- chore(release): bump version to 2.4.14 (3cd05fb8a)
+- docs(announcements): announce Borg UI 2.4.14 with This machine and MCP (#1759) (c721bb3ce)
+- refactor(services): one shared way to run Borg for the maintenance jobs (#1756) (4ba16f954)
+- test: put SessionLocal back after tests that replace it (#1755) (67312ad1a)
+- feat(restore-checks): compare restored probe paths with the archive (#1174 phase 4) (#1754) (547b90665)
+- Merge commit from fork (c464739c8)
+- feat(restore-checks): show where each restore check ran (#1174 phase 5) (#1752) (5a83b1b57)
+- test(storybook): mock /settings/permissions/me so usePermissions gets a list (#1751) (09b736e7b)
+- feat(restore-checks): restore verification report as CSV (#1174 phase 3) (#1749) (9511518c2)
+- refactor(services): run Borg 1 compact through a shared job process (#1746) (89fac250b)
+- test(e2e): backup cases for skipping hooks and late, early and loud cancels (#1744) (486eced1e)
+- test: remove the data a test run leaves behind (#1750) (502fb8d47)
+- fix(restore-check): stop warning about the unused canary location on agents (#1747) (#1748) (3f2546039)
+- feat(restore-checks): coverage across every repository (#1174 phase 2) (#1742) (5e3014d23)
+- feat(notifications): stale alerts and reports per personal service, phase 3 (#1745) (8024e2f29)
+- feat(notifications): personal notifications UI, phase 2 (#1743) (b284c196c)
 ## 2.4.13
 
 - Update upstream from `2.4.12` to `2.4.13` ([compare](https://github.com/karanhudia/borg-ui/compare/v2.4.12...v2.4.13))
