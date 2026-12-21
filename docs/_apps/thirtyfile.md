@@ -3,7 +3,7 @@ name: thirtyfile
 title: ThirtyFile - File Manager
 description: "File manager for Home Assistant that looks and works like Windows File Explorer, in the sidebar with automatic sign-in and read-write access to every Home Assistant folder."
 category: Backup & Storage
-version: 1.5.1
+version: 1.5.3
 architectures:
   - amd64
   - aarch64

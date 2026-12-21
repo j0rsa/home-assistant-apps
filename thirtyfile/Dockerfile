@@ -3,7 +3,7 @@ ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
 # The upstream image is FROM scratch (a single static musl binary, no shell), so the
 # binary is moved onto the HA base image, next to the Ingress proxy.
 # Pinned by tag and multi-arch index digest; Renovate updates both.
-FROM ghcr.io/thirtyfile/thirtyfile:1.5.1@sha256:e3b9053ff521ad98386d4c5a62a5df0df004281e429f431d8366f3c0b0c56b99 AS upstream
+FROM ghcr.io/thirtyfile/thirtyfile:1.5.3@sha256:bb4304cdae1c42423194106fbf4617aa66c40fcb461fc3b8c8ddfbcfea52c856 AS upstream
 
 FROM ${BUILD_FROM}
 
