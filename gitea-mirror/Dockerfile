@@ -17,24 +17,20 @@ COPY --from=upstream /app /app
 # Try to copy gitea-mirror binary if it exists (may be in different locations)
 RUN if [ -f /app/docker-entrypoint.sh ]; then chmod +x /app/docker-entrypoint.sh; fi || true
 
-# Install bun (required by the application)
+# Bun from the upstream image rather than the latest from bun.sh: since v3.88.0 the server
+# is compiled with `bun compile` (dist/server.aot), which only runs on the exact Bun build
+# that compiled it. Older images (v3.87.0 and before) carry their Bun there as well.
+COPY --from=upstream /usr/local/bin/bun /usr/local/bin/bun
+
+# curl stays: bashio needs it to talk to the Supervisor API
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
     curl \
-    unzip \
     ca-certificates \
     jq \
     netcat-openbsd && \
-    curl --retry 5 --retry-delay 5 -fsSL https://bun.sh/install | bash && \
-    if [ ! -f /root/.bun/bin/bun ]; then \
-        echo "ERROR: bun installation failed" && exit 1; \
-    fi && \
-    ln -sf /root/.bun/bin/bun /usr/local/bin/bun && \
-    chmod +x /usr/local/bin/bun && \
+    ln -sf bun /usr/local/bin/bunx && \
     bun --version && \
-    # Keep curl - bashio needs it to communicate with Supervisor API
-    # Only remove unzip as it's not needed at runtime
-    apt-get purge -y --auto-remove unzip && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /tmp/*
 
@@ -42,14 +38,19 @@ RUN apt-get update && \
 # This ensures PATH is available to all processes, including exec'd scripts
 ENV PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
-# Copy run script. Smoke test: fail the build if bun or the copied app files that
-# the upstream entrypoint runs are missing.
+# Copy run script. Smoke test: fail the build if bun or the server the upstream
+# entrypoint runs is missing: the compiled dist/server.aot (v3.88.0+) or, in older
+# images, dist/server/entry.mjs with its node_modules.
 COPY run.sh /app/ha-run.sh
 RUN chmod +x /app/ha-run.sh && \
     bun --version && \
     test -x /app/docker-entrypoint.sh && \
-    test -f /app/dist/server/entry.mjs && \
-    test -d /app/node_modules
+    if [ -f /app/dist/server.aot ]; then \
+        echo "server: compiled (dist/server.aot)"; \
+    else \
+        test -f /app/dist/server/entry.mjs && test -d /app/node_modules && \
+        echo "server: dist/server/entry.mjs"; \
+    fi
 
 WORKDIR /app
 
