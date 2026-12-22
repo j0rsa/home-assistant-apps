@@ -47,6 +47,9 @@ SESSION_FILE = STATE_DIR / "session"
 # password instead of reusing the saved session
 APPLY_PASSWORD = STATE_DIR / "apply-password"
 FOLDERS_MARKER = Path(os.environ.get("THIRTYFILE_DATA", "/data/thirtyfile")) / ".ha-folder-spaces"
+ONLY_FOLDERS_MARKER = Path(os.environ.get("THIRTYFILE_DATA", "/data/thirtyfile")) / ".ha-only-folders"
+# The space the sidebar panel opens in
+START_SPACE = "Home Assistant"
 ACCOUNT = "admin"
 HA_FOLDERS = [
     ("Home Assistant", "/homeassistant"),
@@ -291,6 +294,63 @@ class SharedSession:
         log.info("Home Assistant folders added as spaces: %d", added)
 
 
+    async def api(self, method: str, path: str, **kwargs) -> tuple[int, object]:
+        cookie = await self.ensure()
+        if not cookie:
+            return 503, None
+        async with self.http.request(method, f"{UPSTREAM}/api{path}", headers={"Cookie": f"tf_session={cookie}"}, **kwargs) as r:
+            body = await r.json(content_type=None) if r.content_type == "application/json" else await r.text()
+            return r.status, body
+
+    async def space_is_empty(self, drive: dict) -> bool:
+        """Nothing in the space, not even in its trash"""
+        status, children = await self.api("GET", f"/nodes/{drive['root_id']}/children")
+        if status != 200 or children:
+            return False
+        status, trash = await self.api("GET", "/trash")
+        return status == 200 and isinstance(trash, dict) and not any(i.get("drive_id") == drive["id"] for i in trash.get("items", []))
+
+    async def only_ha_folders(self) -> None:
+        """Once: the panel shows just the Home Assistant folders, as File Browser did. ThirtyFile's own
+        spaces, "My files" (the account's personal space) and "All files" (the space for everyone),
+        are kept in the app's /data and only make the panel confusing here. Each goes only while it
+        is empty, so nothing is deleted; both can be brought back in the Control panel."""
+        if ONLY_FOLDERS_MARKER.exists():
+            return
+        status, me = await self.api("GET", "/auth/me")
+        status_drives, drives = await self.api("GET", "/drives")
+        if status != 200 or status_drives != 200 or not isinstance(me, dict) or not isinstance(drives, list):
+            log.warning("Could not read the ThirtyFile account and spaces (HTTP %s/%s)", status, status_drives)
+            return
+        if me.get("root_id"):
+            # ThirtyFile itself refuses to remove a personal space that holds anything
+            status, job = await self.api("DELETE", f"/admin/users/{me['id']}/personal-space")
+            if status == 200 and isinstance(job, dict) and job.get("state") == "done":
+                log.info("Removed the empty 'My files' of '%s': the panel shows the Home Assistant folders", ACCOUNT)
+            else:
+                error = job.get("error") if isinstance(job, dict) else job
+                log.info("Kept 'My files' of '%s', which holds files (%s)", ACCOUNT, str(error)[:200])
+        settings: dict[str, bool] = {"personal_spaces": False}
+        company = next((d for d in drives if d.get("kind") == "company" and not d.get("disabled")), None)
+        if company:
+            if await self.space_is_empty(company):
+                settings["shared_enabled"] = False
+                log.info("Turned off the empty 'All files' space")
+            else:
+                log.info("Kept the 'All files' space, which holds files")
+        status, body = await self.api("PATCH", "/admin/settings", json=settings)
+        if status >= 300:
+            log.warning("Could not change the ThirtyFile settings (HTTP %s): %s", status, str(body)[:200])
+            return
+        ONLY_FOLDERS_MARKER.touch()
+
+    async def start_folder(self) -> str | None:
+        status, drives = await self.api("GET", "/drives")
+        if status != 200 or not isinstance(drives, list):
+            return None
+        return next((d["root_id"] for d in drives if d.get("kind") == "team" and d.get("name") == START_SPACE and not d.get("disabled")), None)
+
+
 def cookie_from(resp: aiohttp.ClientResponse) -> str | None:
     for header in resp.headers.getall("Set-Cookie", []):
         name, _, rest = header.partition("=")
@@ -343,6 +403,16 @@ async def handle(request: web.Request) -> web.StreamResponse:
     cookie = await shared.ensure()
     if not cookie:
         return web.Response(status=503, text="ThirtyFile isn't ready yet, or Ingress couldn't sign in; see the app's log.")
+
+    if request.path == "/" and request.method == "GET":
+        # Opening the panel: start in the Home Assistant folder rather than the first space by name
+        try:
+            start = await shared.start_folder()
+        except (aiohttp.ClientError, ValueError) as err:
+            log.debug("Could not look up the start folder: %s", err)
+            start = None
+        if start:
+            return web.Response(status=302, headers={"Location": f"{prefix}/files/{start}", "Cache-Control": "no-store"})
 
     headers = {k: v for k, v in request.headers.items() if k.lower() not in DROP_REQUEST}
     headers["Accept-Encoding"] = "identity"
@@ -456,7 +526,8 @@ async def main() -> None:
         log.error("%s is missing; the app's start script creates it", SECRET_FILE)
         sys.exit(1)
     http = aiohttp.ClientSession(
-        auto_decompress=False, cookie_jar=aiohttp.DummyCookieJar(), timeout=aiohttp.ClientTimeout(total=None, sock_connect=10)
+        # Bodies pass through as they are; the proxy's own API calls ask for uncompressed ones
+        auto_decompress=False, headers={"Accept-Encoding": "identity"}, cookie_jar=aiohttp.DummyCookieJar(), timeout=aiohttp.ClientTimeout(total=None, sock_connect=10)
     )
     app = web.Application(client_max_size=0)
     app["http"] = http
@@ -489,6 +560,10 @@ async def main() -> None:
                 APPLY_PASSWORD.unlink(missing_ok=True)
                 log.info("The 'admin' account now uses the admin_password option")
             await shared.add_ha_folders()
+            try:
+                await shared.only_ha_folders()
+            except (aiohttp.ClientError, ValueError, KeyError) as err:
+                log.warning("Could not tidy up ThirtyFile's own spaces: %s", err)
         if await self_check_quiet():
             log.info("Ingress rewrites match this ThirtyFile version")
 

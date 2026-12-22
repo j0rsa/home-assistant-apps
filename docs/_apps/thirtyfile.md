@@ -3,7 +3,7 @@ name: thirtyfile
 title: ThirtyFile - File Manager
 description: "File manager for Home Assistant that looks and works like Windows File Explorer, in the sidebar with automatic sign-in and read-write access to every Home Assistant folder."
 category: Backup & Storage
-version: 1.5.3
+version: 1.5.3-1
 architectures:
   - amd64
   - aarch64
@@ -12,7 +12,9 @@ faq:
   - q: "Do I need a password?"
     a: "Not for the sidebar panel: it signs in to ThirtyFile's admin account by itself, and only Home Assistant administrators see it. The admin password (the admin_password option, or the one printed to the log on the first start) is for SFTP, direct sign-in and confirming actions such as creating WebDAV app passwords."
   - q: "Where are my Home Assistant folders?"
-    a: "On the first start the app adds /homeassistant, /share, /media, /backup, /ssl, /app_configs and /local_apps as spaces. They appear next to My files. A removed one can be added again under Control panel › Spaces › New folder space."
+    a: "On the first start the app adds /homeassistant, /share, /media, /backup, /ssl, /app_configs and /local_apps as spaces. The panel opens in Home Assistant, and ThirtyFile's own empty \"My files\" and \"All files\" are turned off, so only these folders are listed. A removed one can be added again under Control panel › Spaces › New folder space."
+  - q: "Why are the Home Assistant folders listed under Shared spaces?"
+    a: "ThirtyFile is built for teams and calls every space that isn't someone's personal one a shared space. It doesn't make the folders public or shared with anyone: only the panel and the admin account can open them."
   - q: "How do I use WebDAV or share links with people outside Home Assistant?"
     a: "Publish port 8080 on the Network tab, create a user (or an app password for WebDAV) in ThirtyFile's Control panel, and set the Site URL under Control panel › General to the address people should use."
   - q: "Can it replace File Browser Quantum?"
