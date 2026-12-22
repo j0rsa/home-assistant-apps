@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.3-1
+
+- The sidebar panel opens in the Home Assistant folder
+- Only the Home Assistant folders are listed: on the first start the empty "My files" of `admin` is removed and the empty "All files" turned off (neither is touched if it holds anything; both can be brought back in the Control panel)
+
 ## 1.5.3
 
 - Initial release, running the official ThirtyFile `1.5.3` server ([notes](https://github.com/ThirtyFile/ThirtyFile/releases/tag/v1.5.3))

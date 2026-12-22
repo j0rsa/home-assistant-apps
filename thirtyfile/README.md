@@ -28,8 +28,8 @@ change every Home Assistant folder.
 ## Your Home Assistant folders
 
 All main Home Assistant folders are mapped read-write. On the first start the app adds each
-of them to ThirtyFile as a space, so they show up next to "My files" like drives in File
-Explorer:
+of them to ThirtyFile as a space, like drives in File Explorer, and the panel opens in
+"Home Assistant":
 
 | Space | Folder | Contents |
 |---|---|---|
@@ -52,6 +52,18 @@ for changes** on a space refreshes it at once.
 
 If you remove a space, add it again under **Control panel › Spaces › New folder space** with
 the folder from the table.
+
+ThirtyFile is built for teams, so it lists these under **Shared spaces**: spaces of more
+than one person, as opposed to someone's personal one. That is only its name for them; it
+doesn't make them public or shared with anyone. Who can open them is what the panel and the
+`admin` account allow, nothing else.
+
+ThirtyFile's own spaces, "My files" (each account's personal space) and "All files" (a
+space for everyone), would keep files inside the app rather than in Home Assistant, so on
+the first start the app removes the empty "My files" of `admin`, turns off the empty "All
+files" and stops giving new accounts a "My files". Neither is removed if it holds anything.
+To bring them back: **Control panel › General** ("All files", "My files" for new users) and
+**Control panel › Users › admin** ("My files").
 
 ## How signing in works
 
@@ -111,7 +123,7 @@ General › Apps and protocols**.
 | Path | Contents |
 |---|---|
 | `/data/thirtyfile` | Database, settings, `secret.key` (encrypts saved passwords), thumbnails |
-| `/data/storage` | ThirtyFile's built-in storage: "My files", "All files" and team spaces |
+| `/data/storage` | ThirtyFile's built-in storage: "My files", "All files" and spaces not made from a folder |
 | `/data/thirtyfile-ingress` | The `admin` password and the panel's session, readable by the app only |
 
 All of it is part of this app's backup (cold: the app is stopped briefly while it is backed
