@@ -1,5 +1,68 @@
 # Changelog
 
+## 3.92.1
+
+- Update upstream from `v3.87.0` to `v3.92.1` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.87.0...v3.92.1))
+- Upstream v3.88.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.88.0))
+- A smaller and faster Docker image** (#811). The server in the image is now compiled to machine code with Bun 1.5. On a small amd64 server the download went from 161 to 128 MB, the size on disk from 505 to 279 MB, the start from 1.3 to 0.6 seconds and the memory of the idle container from 89 to 21 MB. Nix, the Proxmox script and installs from source still run the JavaScript build.
+- Bun 1.5** in the Docker image and the Nix package.
+- Security fixes reach the system libraries in the Docker image**. The base image pins its own packages to exact versions, so our builds skipped their updates. The image now has the current glibc, OpenSSL and zlib. v3.87.0 has a glibc with two high severity CVEs, CVE-2026-136270 and CVE-2026-146838.
+- The container's health check follows `PORT`**. It always asked port 4321, so a container with another `PORT` showed as unhealthy.
+- `bun run startup-recovery` works inside the container again**.
+- Adding a repository waits for its Activity Log entry**. If saving that entry failed, the error could shut the app down.
+- No database migrations.
+- If you copy files out of our Docker image: `/app/node_modules`, `/app/dist/server/entry.mjs` and `/app/scripts` are gone. The server is `/app/dist/server.aot`, and it only runs on the Bun in the same image, at `/usr/local/bin/bun`. To run the JavaScript build, build it from source with `bun run build`.
+- Upstream v3.89.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.89.0))
+- Restore a snapshot** (#810, thanks @PawsFunctions). The snapshots force-push protection takes could only be restored by hand with git. **Snapshots** in a repository's menu now lists them, and **Restore** puts one into a new private repository on Gitea or Forgejo, with its branches and tags. The mirror itself is never touched. **Browse snapshots** on Configuration > Automation > Destructive Update Protection lists them all, including those of repositories no longer in Gitea Mirror. The Activity Log shows when a restore is done and links to the new repository. Also `GET /api/snapshots` and `POST /api/snapshots/restore`. See [Restoring a snapshot](https://gitea-mirror.raylabs.io/docs/force-push-protection/#restoring-a-snapshot).
+- The columns and buttons on the Repositories page line up on every row**. A long status or a wide button pushed the columns beside it out of line. A repository waiting for approval now has **Dismiss** under the arrow next to **Approve**.
+- The manual steps for restoring a snapshot in the docs**. They brought back only the default branch. The [corrected steps](https://gitea-mirror.raylabs.io/docs/force-push-protection/#restoring-by-hand) bring back every branch and tag.
+- No database migrations.
+- Restoring needs Gitea or Forgejo 1.20 or later. The new repository is private, with Actions turned off so its workflows don't run on your runners, and it does not sync. LFS files, issues and releases are not in snapshots.
+- Snapshots taken before this release can be restored too. They don't record which branch was the default, so the dialog may ask you to pick it.
+- Upstream v3.90.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.90.0))
+- A new Activity Log**. It listed every event on its own, so a scheduled sync of 24 repositories was dozens of rows, with the one that failed somewhere among them. A run is now one row that says what happened and names what failed. Open it to see the failures first, with the error, **Retry** and **Server log**. **All / Problems** and the filters for kind, repository and period cover the whole log, inside runs too. On a phone the details open in a sheet. See [Activity Log](https://gitea-mirror.raylabs.io/docs/repositories-and-organizations/#activity-log).
+- The server log in the app**. A new tab on the Activity page shows the app's own log as it is written, with search, pause, copy, download, and filters for repository and level. It works the same in Docker, on Nix and in a plain install, and holds the latest 5,000 lines. Tokens and passwords the app knows are taken out. Only the instance owner, the first account created, can open it, because it covers every account.
+- Every page is live, and the LIVE switch is gone**. The page in focus shows changes seconds after they happen, and reads its data only then and once a minute, instead of every three seconds. Tabs and windows you are not using ask for nothing and catch up when you go back to them. After a server restart pages reconnect by themselves.
+- Clear history** moved to Configuration > Automation > Database Maintenance and leaves work that is still running alone.
+- The log level** is set on the Server log tab, by the instance owner.
+- Stop pending mirrors** is no longer on the Activity page. `POST /api/job/cancel-pending` still works.
+- API**: `GET /api/activities` gained `kind`, `period`, `problems`, `run` and `view=runs`. `GET /api/server-log` is new. See [API](https://gitea-mirror.raylabs.io/docs/api/).
+- Releases on Forgejo for mirrors created with the wiki** (#813, thanks @gerket). Forgejo turns releases off on those mirrors, so every release failed with a 404. They are now turned on before releases are sent. Mirrors made by earlier versions are repaired at their next full sync, or right away with **Sync** on the Repositories page.
+- Live updates with more than one page open**. Each update went to one open page only, so the others showed old statuses.
+- A blank page in browsers with a language tag that is not valid**, such as Chrome on Linux started with `LANG=C`.
+- Failures that left no entry in the Activity Log**. A repository that failed before its sync got going, for example because its source was removed, now has one.
+- The database gets a migration that adds two columns and an index to the job history. v3.89.0 still runs on the migrated database.
+- Entries from before v3.90.0 did not record which run they were part of, so they stay on rows of their own.
+- Upstream v3.90.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.90.1))
+- Data retention** under Configuration > Automation > Database Maintenance is shorter. What it removes stands next to the period, and how often it runs below it.
+- Shorter Russian texts**. Titles, labels and descriptions wrapped over several lines or were cut off, most of all on phones. About a hundred are shorter now, and starred repositories have one name everywhere.
+- Labels in the Snapshots window on phones**. In German, Russian and other languages with longer words, why a snapshot was taken ran under its **Restore** button. It now wraps.
+- Add provider on phones in Russian**. The button ran off the Identity Providers card.
+- Upstream v3.91.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.91.0))
+- A search that forgives** on the Repositories and Organizations pages, and for names in the Activity Log. `apigateway`, `api gateway` and `gateway acme` all find `acme-labs/api-gateway`. When nothing contains the search, the closest names show up, so `gatway` finds it too, and the count says "similar". The Server log tab keeps its exact search.
+- Repositories page with room for the list**. The controls took two rows and now fit on one: the search with the number of results, the status filter, **Filters** for the rest and the sorting, **Add**, and a menu with the CSV export. On a laptop screen 12 repositories fit instead of 8, on a phone 7 instead of 2. See [Repositories and Organizations](https://gitea-mirror.raylabs.io/docs/repositories-and-organizations/).
+- Organizations are one compact list**, on phones too. The cards, and the switch between cards and list, are gone. **Sync** is a button on each row, and the source is in the row's menu.
+- Mirror N new replaces Mirror All** on both pages. It says how many it will mirror and covers only what the search and the filters show. Failed ones are left out, they have **Retry**.
+- Selecting repositories** puts the actions in the table's header, so the table no longer moves.
+- Owner and organization are one filter**, and sorting by owner or source is under **Filters**, because those columns are gone.
+- API**: the summary of `GET /api/activities` has a new `similar`. See [API](https://gitea-mirror.raylabs.io/docs/api/).
+- Ignoring an organization pinned to one source also ignored repositories of another source**, when both had an organization of the same name. **Ignore** and **Include** now change only the repositories of the source it is pinned to.
+- The status filter on the Organizations page** offered Syncing and Synced, which organizations never have, and left out Ignored.
+- Changing an organization's destination or mirror options** no longer replaces the whole list with a loading screen for a moment.
+- The destination of a repository can be changed on a phone**. It could only be seen there, and only when it was not the default.
+- Upstream v3.92.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.92.0))
+- A Dashboard that says what is going on**. "23 mirrored" of 29 did not say that 4 had failed. **Mirrored** now has a bar with the number that failed, **Stored** shows the space your mirrors take, **Repositories** the kinds of sources, and **Last sync** when the next one runs. Each card opens the page with more about it. Repositories that failed come first in the list, and activity says how long ago it was and why something failed. See [Dashboard](https://gitea-mirror.raylabs.io/docs/repositories-and-organizations/#dashboard).
+- A new Storage page**. One card has the total and what Git, releases, images and attachments take of it, and the list with its search and sorting fills the rest of the window, with a bar on every row. **Owners** adds the sizes up by owner. The search forgives spelling mistakes, like the one on the Repositories page. See [Storage](https://gitea-mirror.raylabs.io/docs/repositories-and-organizations/#storage).
+- The Activity Log's controls fit on one row**, and so do the Server log's. They took two, and three on a phone. Export, copy and download are in the menu at the end of the row.
+- The log level's bug is back at the top of every page**, colored by the level. Only the instance owner sees it and can change the level.
+- "No Source Configured" for a split second on the Repositories page**. No page says that nothing is there anymore before it knows. The Dashboard, Organizations and Activity pages had the same problem.
+- The Dashboard stayed at zero for sources without a token**, such as public Git URLs.
+- A mirror that was syncing dropped out of the Dashboard's Mirrored number** until the sync was done.
+- A repository showed as synced while its sync was still running**, when a snapshot was taken before the sync.
+- Adding or removing a repository, or changing its destination**, no longer replaces the whole list with a loading screen for a moment.
+- Upstream v3.92.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.92.1))
+- The Mirrored bar on the Dashboard stopped just before its end** when every repository was mirrored. It fills up now.
+- Ignored repositories counted as not mirrored yet** in that bar, so it never filled up with one of them. They are left out.
 ## 3.87.0
 
 - Update upstream from `v3.85.0` to `v3.87.0` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.85.0...v3.87.0))
