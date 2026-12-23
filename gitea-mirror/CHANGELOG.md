@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.94.0
+
+- Update upstream from `v3.92.1` to `v3.94.0` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.92.1...v3.94.0))
+- Upstream v3.92.2 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.92.2))
+- Scheduled syncs skipped new container image tags** of images listed in **Image names** that GitHub does not link to the repository (#822, thanks @jostrasser). They were only copied by a manual **Sync** or the repository's next full sync. The next scheduled sync after a new tag now copies it.
+- Upstream v3.93.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.93.0))
+- A warning when Gitea could not pull a mirror** (#825). Gitea accepts a sync request before it runs it, so a pull that then failed, for example over an expired token or a blocked address, still showed as synced. The Activity Log and the **Sync errors** notification now say so, once per outage. This needs Gitea 1.27 or later; Forgejo does not report it.
+- Tested on Gitea 28.** Every change now runs against Gitea 28 as well as 1.27 and Forgejo 17. If your Gitea has `ALLOWED_DOMAINS = *` under `[migrations]`, remove it before updating to Gitea 28, or it stops pulling from GitHub.
+- Scheduled syncs took a failed pull for a finished one**, so they did not ask Gitea for the code again until the next push or full sync. On Gitea 1.27 and later they now ask again.
+- Upstream v3.94.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.94.0))
+- Change the queue order** (#823). Queued repositories show their place in the queue. **Move to front of queue** and **Move to end of queue** are in a queued repository's menu, and in the selection bar for several at once. Click the "in progress, queued" button to list them in order. Repositories already running are not interrupted, and a restart goes back to the normal order.
+- Reorder the queue from the API.** `POST /api/repositories/queue` moves repositories to the front or the end.
+- A big repository no longer holds up free slots.** In Sync, Mirror and Retry, repositories ran in groups, and the next group waited for the slowest one. Now the next repository starts as soon as a slot is free.
 ## 3.92.1
 
 - Update upstream from `v3.87.0` to `v3.92.1` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.87.0...v3.92.1))
