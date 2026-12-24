@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.96.1
+
+- Update upstream from `v3.94.0` to `v3.96.1` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.94.0...v3.96.1))
+- Upstream v3.94.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.94.1))
+- Security
+- Only http and https addresses reach git on GitHub and GitLab destinations.** The clone addresses a source or destination server reports are now checked before use. Update soon if more than one person can sign in to your Gitea Mirror and you mirror to GitHub or GitLab. Thanks @dendlRia for the report. Details are in [GHSA-9r9f-gm4x-p6wv](https://github.com/RayLabsHQ/gitea-mirror/security/advisories/GHSA-9r9f-gm4x-p6wv).
+- Column titles stay while repositories are selected** (#829, thanks @tiennm99). The selection's buttons moved below the rows, so you can still sort the table with repositories selected.
+- The Add dialogs are centered on phones** (#838, thanks @MMMMMoris). Add repository and Add organization were pushed to the right.
+- A source or destination that reports an SSH address for cloning is now refused on GitHub and GitLab destinations. Gitea and Forgejo destinations are not affected.
+- No database migrations.
+- Upstream v3.95.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.95.0))
+- The server log survives a restart** (#828). The Server log tab keeps the latest 5,000 lines, also after a crash or an update, and a divider shows where the app started. The lines are saved in small files next to the database, 6 MB at most. **Clear log** in the menu removes them.
+- Status changes in the Activity Log** (#835, thanks @tiennm99). Open a run to see which repositories changed, like **Failed → Synced**. The API and the exports include the status before.
+- A warning when a sync leaves parts out** (#832). A repository whose code synced but whose issues or releases could not be copied now shows **Warning** with the reason, instead of Synced. The next sync that copies everything clears it.
+- Storage bars start with the size you sort by** (#833).
+- A finished retry shows Done** in the Activity Log (#834), instead of Mirrored.
+- Rate limits that do not say how long to wait** (#830). The app now waits a minute and goes on instead of stopping the sync, and logs one line instead of many.
+- A source behind a Cloudflare check** now says so in the error, instead of showing part of a web page (#832).
+- One database migration, which adds a column. You can go back to the previous version without restoring a copy.
+- Upstream v3.96.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.96.0))
+- The server log is easier to read** (#843). Each entry takes one line. Click it to read all of it, and to copy just that entry.
+- Colored levels** in the server log, so info and debug lines no longer look the same.
+- Hide debug lines** by picking **Without debug** in the level filter.
+- The **Newest lines** button no longer shows the log through it in dark mode.
+- Upstream v3.96.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.96.1))
+- Server log**: only entries that are cut off have an arrow to open them. The copy button shows when you point at any entry, or tap it on a phone.
 ## 3.94.0
 
 - Update upstream from `v3.92.1` to `v3.94.0` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.92.1...v3.94.0))

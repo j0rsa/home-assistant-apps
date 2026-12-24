@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.8.5
+
+- Update upstream from `v1.8.0` to `v1.8.5` ([compare](https://github.com/gravitl/netclient/compare/v1.8.0...v1.8.5))
+- Upstream v1.8.5 ([notes](https://github.com/gravitl/netclient/releases/tag/v1.8.5))
+- When the host has Post-Quantum Protection enabled, netclient negotiates a WireGuard PSK with other PQC-enabled peers.
+- The first handshake is relayed by the server. Later PSK rotation uses the WireGuard tunnel.
+- WireGuard PSKs rotate automatically while Post-Quantum Protection is enabled.
+- Config-file clients that opt in to a server-managed PSK keep that PSK; host-to-host negotiation does not replace it.
+- All peers must have Post-Quantum Protection enabled.** Older clients keep standard WireGuard peering.
+- Defaults to **off**. Existing meshes keep classical WireGuard until you enable it.
+- Requires **netclient v1.8.5 or later**.
+- Netclient **v1.8.5+** and Netmaker **v1.8.5+** use hybrid **X25519 + ML-KEM-768** keys for MQTT / traffic-key messages.
+- Older servers or clients keep the previous traffic-key scheme, so mixed-version meshes stay connected.
+- Once the server confirms the hybrid key, later control messages use that key.
+- Auto-relay reset** — Admin auto-relay reset now clears the client’s auto-relay retry cache, so peers can renegotiate immediately.
+- Traffic log counters** — Flow byte and packet counters are reported from the source’s point of view.
+- Control-plane encryption** — v1.8.0 servers always encrypt host messages with the ECDH-derived key.
+- Desktop firewall** — macOS Desktop now allows inbound metrics / PQC traffic through default-deny. Linux Desktop no longer opens Managed SSH port 22022, which that build does not run.
+- IPv6-only machines**
+- Multi-network join performance**
+- systemd-resolved DNS limitation**
+- Post-Quantum Protection is experimental**
+- When it is enabled, clients connected to an **exit node** can run into connectivity issues. Leave Post-Quantum Protection off on exit-node paths until this is resolved.
 ## 1.8.0
 
 - Track the netclient version with Renovate (`NETCLIENT_VERSION` build arg) so it updates automatically
