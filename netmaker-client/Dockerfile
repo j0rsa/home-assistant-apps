@@ -3,7 +3,7 @@ ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
 FROM ${BUILD_FROM}
 
 # renovate: datasource=github-releases depName=gravitl/netclient
-ARG NETCLIENT_VERSION=v1.8.0
+ARG NETCLIENT_VERSION=v1.8.5
 
 ARG BUILD_VERSION
 ARG BUILD_ARCH
