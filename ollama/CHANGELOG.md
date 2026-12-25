@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.40.26
+
+- Update upstream from `0.40.25` to `0.40.26` ([compare](https://github.com/ollama/ollama/compare/v0.40.25...v0.40.26))
+- Upstream v0.40.26 ([notes](https://github.com/ollama/ollama/releases/tag/v0.40.26))
+- More reliable tool calling with Muse Glimmer 1.0 and 1.5 (#20728, #20855)
+- Faster responses in Claude Code on the MLX runner: the prompt cache is now kept when a client edits a reply before sending it back (#20855)
+- Faster streaming of long responses through the OpenAI-compatible Responses API (#20733)
+- `/v1/chat/completions` no longer returns an error when an earlier tool call has empty arguments (#20595)
+- Fixed the macOS install script failing to launch Ollama on some systems (#16640)
+- Clearer docs on cloud model authentication (#20763)
+- @BeauDevCode made their first contribution in https://github.com/ollama/ollama/pull/16640
 ## 0.40.25
 
 - Update upstream from `0.40.24` to `0.40.25` ([compare](https://github.com/ollama/ollama/compare/v0.40.24...v0.40.25))

@@ -1,5 +1,34 @@
 # Changelog
 
+## 3.98.1
+
+- Update upstream from `v3.96.1` to `v3.98.1` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.96.1...v3.98.1))
+- Upstream v3.97.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.97.0))
+- A shorter Mirroring tab** (#853). The options for starred repositories, the release numbers, the container image tags and where starred repositories go fold into a line that says what they are set to. The line also says when old files are being deleted.
+- Clearer names on the Configuration page** (#849). Destructive Update Protection is now **Force-Push Protection**, Database Maintenance is **Log Cleanup**, and the settings for mirror names are in **Organization Structure**. Environment variables stay the same.
+- Tabs you can link to** (#848). The open Configuration tab is part of the address, and importing and exporting settings are in the **⋯** menu beside the tabs.
+- Server log** (#850). The level filter says **Debug+**, **Info+**, **Warn+** and **Error+**. The **⋯** menu can expand or collapse every entry, and show only the lines since the last start. A downloaded log has a divider for each start.
+- Not now** on the sponsor card shrinks it to a small link, instead of hiding it for 15 days.
+- One change on the Configuration page could undo another**, and leaving the page right after a change could lose it (#847). A message now confirms each save, and says why when one fails.
+- Unstarring one of your own repositories** left it treated as starred, so with code-only starred repositories it never got its issues and releases (#845). The next import now notices. The mirror stays where it is.
+- The line that says when Gitea Mirror started no longer disappears from the server log when you filter or search it.
+- Opening the Mirroring tab no longer saves the settings by itself.
+- Upstream v3.97.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.97.1))
+- Uploaded files wait for rate limits** (#830). When GitLab or GitHub limits requests, copying uploads now waits instead of failing file after file. If the limit stays, the rest are copied on the next sync.
+- A failed upload is a warning once** (#852), with the reason and a link. While it keeps failing for the same reason it is logged as info, also after a restart.
+- When a source's rate limit made the app wait longer, some requests still went out too early. They now wait for the longer time, and the log says why when the app stops waiting.
+- Upstream v3.98.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.98.0))
+- Project boards** (#824). GitHub Projects boards of your account and your mirrored organizations can be copied to Gitea 28 or later. Turn on **Project boards** under **Metadata to mirror**, or set `MIRROR_PROJECT_BOARDS=true`. The Status options become columns, and your mirrored issues and pull requests become the cards, in the same order. Forgejo has no API for boards yet.
+- Private boards** need a classic GitHub token with `read:project`, and are copied only when their owner on Gitea is set to Private, because a Gitea board has no visibility of its own.
+- The list under Metadata to mirror scrolls** when it does not fit on a phone.
+- Weekday ranges that end on Sunday** in a cron schedule (#856, thanks @Bungic). `5-7` and `fri-sun` were refused and syncs ran every hour instead, and `0-7` meant only Sunday.
+- Steps after a value** in a cron schedule (#856, thanks @Bungic). `0 2/6 * * *` ran once a day, and now runs every six hours from 2:00. If you use one, syncs will run more often than before.
+- Force-push protection checks every branch** when Gitea gives fewer than 50 items per page (#857, thanks @Bungic). Branches after the first page were not checked. **Reconcile with destination** had the same problem with repositories.
+- One database migration, which adds a table. You can go back to the previous version without restoring a copy.
+- Upstream v3.98.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.98.1))
+- Copy filtered log and Download filtered log** (#830). With a search or filter on, the server log's menu now says that only the lines you see are copied or saved.
+- Finished syncs name their repository** in the server log (#830). The lines that say a sync, mirror or retry is done had an empty Repository column.
+- Rate limit and failure lines** of a run show the repository's name instead of an internal id.
 ## 3.96.1
 
 - Update upstream from `v3.94.0` to `v3.96.1` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.94.0...v3.96.1))

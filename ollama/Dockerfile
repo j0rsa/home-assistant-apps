@@ -1,4 +1,4 @@
-FROM ollama/ollama:0.40.25
+FROM ollama/ollama:0.40.26
 
 COPY run.sh /
 RUN chmod a+x /run.sh
