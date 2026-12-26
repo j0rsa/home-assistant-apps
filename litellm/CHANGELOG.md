@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.115.1
+
+- Update upstream from `1.115.0` to `1.115.1` ([compare](https://github.com/BerriAI/litellm/compare/v1.115.0...v1.115.1))
+- Upstream v1.115.1 ([notes](https://github.com/BerriAI/litellm/releases/tag/v1.115.1))
+- Deployments with the spend-log collector sidecar and built-in PgBouncer:** Default deployments without this feature turned on are not affected. Make sure the database `DATABASE_URL` points to has a password and the URL includes it. This is an upstream change, since [PgBouncer 1.26.2](https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_26_2) now refuses empty passwords (#51470, #61154) Also in [1.108.35](https://github.com/BerriAI/litellm/releases/tag/v1.108.35), [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)
+- Anthropic:** Fixed 400 `Invalid signature in thinking block` when Claude thinks again after text, then calls a tool (#60994, #61090, #61320) Also in [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)
+- AWS Bedrock:** Fixed 400 `Invalid signature in thinking block` on Converse when Claude thinks again after text, then calls a tool (#61118, #61365) Also in [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)
+- Other providers:** Fixed Fireworks calls on `/v1/messages`, `generateContent`, and Interactions dropping the FireRouter response headers (#59339)
+- Responses API:** Fixed 400 `Invalid signature in thinking block` in multi-step tool calls on `/v1/responses` with Claude 5.6 models (#60872) Also in [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)
+- Routing and fallbacks:** Fixed errors managing stored models that set `provider_affinity_header` or `daily_reset_time` (#58749) Also in [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)
+- Logging and observability:** Added optional team and key folders for `azure_storage` logs (#58748) Also in [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)
+- Keys, teams and auth:** Added `scim_settings.attribute_mapping.userName: user_id` so Entra SCIM updates stop hitting `DuplicateTargetEntries` (#59721, #59819)
+- Deployment:** Fixed `/ui` returning 404 on pip installs because the package had no Admin UI files, broken since v1.114.0 (#60755) Also in [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)
+- Deployment:** Changed the bundled PgBouncer from 1.26.0 to 1.26.2, which refuses logins with an empty password (#51470, #61154) Also in [1.108.35](https://github.com/BerriAI/litellm/releases/tag/v1.108.35), [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)
+- Deployment:** Improved the Docker image by updating its Wolfi base to glibc 2.44-r39 (#60782) Also in [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)
 ## 1.115.0
 
 - Update upstream from `1.114.2` to `1.115.0` ([compare](https://github.com/BerriAI/litellm/compare/v1.114.2...v1.115.0))

@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.99.2
+
+- Update upstream from `v3.98.1` to `v3.99.2` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.98.1...v3.99.2))
+- Upstream v3.99.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.99.0))
+- Links in the server log** (#860, thanks @zwimer). Web addresses in the server log can be clicked and open in a new tab. Copied and downloaded logs are still plain text.
+- Sort by Status follows the queue** (#862, thanks @zwimer). Queued repositories are listed by their place in the queue, the next one first. This replaces the separate **Queue order** sort.
+- The browser tab's title** stayed on the page you opened first (#861, thanks @zwimer). It now follows the page you are on.
+- Releases from Gitea, Forgejo and Gitee sources** (#863, thanks @Bungic). With **Keep latest** above one page, 50 releases on Gitea and Forgejo and 100 on Gitee, some releases were read twice and older ones never arrived.
+- `PRE_SYNC_BACKUP_RETENTION_DAYS=0`** now turns the age limit for snapshots off (#864, thanks @KrishnDhola). It was read as 30 days, so older snapshots were deleted.
+- SSH addresses with a port** (#865, thanks @KrishnDhola). Adding a repository by an address such as `ssh://git@git.example.org:2222/acme/app.git` took the port for the owner.
+- If you already run with `PRE_SYNC_BACKUP_RETENTION_DAYS=0`**, set the retention days to 0 once on the Configuration page. The 30 days saved earlier stay until you change them.
+- Upstream v3.99.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.99.1))
+- Names in the server log** (#868, thanks @zwimer). Lines about an account show its name instead of an internal id, and never its email address. Lines saved before the update keep the id.
+- Mirrors that take many hours** (#867, thanks @tcitr-chen). A repository with tens of thousands of issues was marked failed after 2 hours while it was still being mirrored, and a second run could start on it. It is now left alone until it is done.
+- Long jobs after a restart** (#867). A job older than 24 hours was marked failed. It now resumes, and issues and pull requests continue from where they were instead of starting over.
+- Mirroring a whole organization** (#867) resumes after a restart. It was marked completed with repositories still missing.
+- Upstream v3.99.2 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.99.2))
+- Progress of long mirrors** (#867, thanks @tcitr-chen). While issues and pull requests are being copied, the Activity Log says how far it is, like "Pull requests: 3,200 of 18,273", with a progress bar. Runs of several repositories have a bar too. The server log gets a line every 5 minutes.
+- Faster on large repositories** (#867). Issues and pull requests that are already the same in Gitea are no longer written again. Checking them is about 5 times faster on the Gitea side, and their updated date in Gitea stays as it was.
 ## 3.98.1
 
 - Update upstream from `v3.96.1` to `v3.98.1` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.96.1...v3.98.1))
