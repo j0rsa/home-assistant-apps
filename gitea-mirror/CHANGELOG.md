@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.99.4
+
+- Update upstream from `v3.99.2` to `v3.99.4` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.99.2...v3.99.4))
+- Upstream v3.99.3 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.99.3))
+- Two jobs resume at a time after a restart** (#867, thanks @tcitr-chen). One very large repository no longer holds up everything behind it. A job that waits shows as **Queued** in the Activity Log.
+- Organizations being mirrored** say "5 done so far" instead of "8 of 8 done" while more repositories may still come.
+- Large repositories stay fast after a connection problem** (#867). One failed request to GitHub's GraphQL API made the rest of the run read pull requests the slow way, at most about 1,150 an hour. It now goes back to GraphQL after a minute, or when GitHub's limit resets.
+- Pull requests that could not be read** are tried again on a later sync, even if nothing changes on GitHub.
+- Upstream v3.99.4 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.99.4))
+- Empty repositories with Always Backup on** (#873, thanks @KrishnDhola). A repository that was mirrored while it was still empty could never sync, because there was nothing to put in a snapshot and a failed snapshot blocks the sync. It now syncs without one until it has its first commit.
 ## 3.99.2
 
 - Update upstream from `v3.98.1` to `v3.99.2` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.98.1...v3.99.2))
