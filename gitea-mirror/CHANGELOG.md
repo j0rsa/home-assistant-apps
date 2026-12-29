@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.102.0
+
+- Update upstream from `v3.99.4` to `v3.102.0` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.99.4...v3.102.0))
+- Upstream v3.100.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.100.0))
+- Last checked** (#875). The Repositories page now shows when each repository was last checked. Before, a repository a scheduled sync had skipped because nothing changed could say "3 days ago", although it was checked a few hours ago. Point at the time, or tap it on a phone, to see when the last sync was.
+- Unchanged repositories in the Activity Log** (#875). A scheduled sync now says how many repositories it left unchanged, next to the ones it updated.
+- `lastChecked`** is in the API, the MCP server and the CSV export, where it is the last column.
+- Reconcile with destination** moved to the **⋯** menu of the Repositories page (#876). It was on the Repository Cleanup card.
+- Sync on push** is next to the title of the Automatic Syncing card, away from the switch it does not belong to (#876).
+- A separate clone for each account** (#877). With GitHub or GitLab as the destination, two accounts that mirrored the same repository shared one clone on disk. Update if several people use your instance with such a destination. With one account, the existing clones move to their new place on the next sync; with more, they are downloaded again.
+- One database migration, which adds two optional columns. You can go back to the previous version without restoring a copy.
+- Upstream v3.100.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.100.1))
+- Softer dark mode**. The background and the cards have a very light blue tint now, because the plain grey could look brownish on some screens.
+- Upstream v3.101.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.101.0))
+- Snapshots on the Storage page** (#880). A box shows how much space the snapshots of force-push protection take on Gitea Mirror's own disk. Click it for the list, with the repositories that take the most space first.
+- Delete snapshots** (#880), one at a time or all of a repository, from any snapshots list or with `DELETE /api/snapshots`.
+- Snapshot retention runs once a day for every repository** (#880). The count and the days were only applied when a repository got a new snapshot, so lowering them often freed nothing. **Snapshots past your current settings are deleted within a day of updating.** Unless you changed them, that is more than 5 per repository or older than 30 days. To keep more, raise the settings before you update. The newest snapshot of each repository always stays, and so do those of repositories no longer in Gitea Mirror. Nothing is deleted while Force-Push Protection is set to Disabled.
+- Upstream v3.102.0 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.102.0))
+- Arabic** (#879, #882, thanks @moamen-ui). The whole interface is available in Arabic. It follows your browser's language, or pick it from the language menu in the header.
+- Right to left layout** (#883). In Arabic the pages, menus, dialogs and tables run right to left. Code, URLs and the server log stay left to right. Other languages look as before.
 ## 3.99.4
 
 - Update upstream from `v3.99.2` to `v3.99.4` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.99.2...v3.99.4))
