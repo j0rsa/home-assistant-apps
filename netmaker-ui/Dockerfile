@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 
 # Extract UI static files from upstream image
 FROM gravitl/netmaker-ui:v1.8.5 AS upstream

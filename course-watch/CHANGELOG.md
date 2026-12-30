@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.25
+
+- Update upstream from `3.24` to `3.25` ([compare](https://github.com/home-assistant/docker-base/compare/v3.24...v3.25))
 ## 2.2.2-1
 
 - Rebuild images after codenotary/`app_config` migration so CI publishes updated manifests
