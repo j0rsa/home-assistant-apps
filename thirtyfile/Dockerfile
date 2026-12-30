@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.25
 
 # The upstream image is FROM scratch (a single static musl binary, no shell), so the
 # binary is moved onto the HA base image, next to the Ingress proxy.

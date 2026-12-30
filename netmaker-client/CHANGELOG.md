@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.25
+
+- Update upstream from `3.24` to `3.25` ([compare](https://github.com/home-assistant/docker-base/compare/v3.24...v3.25))
 ## 1.8.5
 
 - Update upstream from `v1.8.0` to `v1.8.5` ([compare](https://github.com/gravitl/netclient/compare/v1.8.0...v1.8.5))

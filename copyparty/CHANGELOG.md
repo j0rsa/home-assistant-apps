@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.25
+
+- Update upstream from `3.24` to `3.25` ([compare](https://github.com/home-assistant/docker-base/compare/v3.24...v3.25))
 ## 1.20.29
 
 - Update upstream from `1.20.28` to `1.20.29` ([compare](https://github.com/9001/copyparty/compare/v1.20.28...v1.20.29))
