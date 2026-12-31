@@ -1,5 +1,89 @@
 # Changelog
 
+## 1.116.0
+
+- Update upstream from `1.115.1` to `1.116.0` ([compare](https://github.com/BerriAI/litellm/compare/v1.115.1...v1.116.0))
+- Upstream v1.116.0 ([notes](https://github.com/BerriAI/litellm/releases/tag/v1.116.0))
+- fix(cost-map): add the 2026-12-16 removal date to the Meta Muse Spark Contributor rows by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/58555
+- feat(ui): view and edit virtual key model aliases in Key Info and Edit Key by @asmaa-berriai in https://github.com/BerriAI/litellm/pull/58567
+- fix(streaming): keep streamed refusal chunks instead of dropping them by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/58564
+- fix(ui): label the models table creator as an Enterprise feature on unlicensed proxies by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58591
+- fix(streaming): join tool call names split across deltas in stream_chunk_builder by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58586
+- fix(terraform)!: send explicit zero limits and support clear_fields on litellm_team by @yassin-berriai in https://github.com/BerriAI/litellm/pull/58581
+- feat(terraform): support allowed_tools and AWS SigV4 credentials on litellm_mcp_server by @yassin-berriai in https://github.com/BerriAI/litellm/pull/58383
+- feat(terraform): add cache token pricing and cost drift detection to litellm_model by @yassin-berriai in https://github.com/BerriAI/litellm/pull/58580
+- test(integration): start the readiness outage only on the readiness probe query by @yucheng-berri in https://github.com/BerriAI/litellm/pull/58599
+- ci(integration): run the browser suite on ubuntu-24.04 by @yucheng-berri in https://github.com/BerriAI/litellm/pull/58600
+- feat(terraform): manage team router_settings.fallbacks by @yassin-berriai in https://github.com/BerriAI/litellm/pull/58578
+- fix(ui): show web search calls in request logs by @mateo-berri in https://github.com/BerriAI/litellm/pull/58595
+- fix(gemini): send parallel tool results in the order of their calls by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58590
+- feat(terraform): add litellm_team server_metadata and PATCH metadata updates by @yassin-berriai in https://github.com/BerriAI/litellm/pull/58579
+- fix(router): stop sync Router.completion retrying and falling back past its total_timeout by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/58608
+- fix(logging): log OpenAI input_audio data as a size placeholder by @yucheng-berri in https://github.com/BerriAI/litellm/pull/58443
+- fix(proxy): log the route's call type on failed assistants, files, batches, fine-tuning, realtime, vector store and OCR requests by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/58634
+- fix(proxy): count charged failure rows in Prometheus spend and the spend_tracked webhook by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/58633
+- fix(a2a): report the A2A task state on the OTel request span by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58345
+- fix(mcp): reject missing OAuth state cookie before decrypting handle by @hirthickraj2015 in https://github.com/BerriAI/litellm/pull/58123
+- fix(bedrock): separate a converted mid-conversation system note from the user text it merges into by @kerry-berri in https://github.com/BerriAI/litellm/pull/58618
+- fix(vertex_ai): bill transcribe live realtime sessions from the usage Vertex returns by @kerry-berri in https://github.com/BerriAI/litellm/pull/58638
+- fix(realtime): bill the response a client hung up on mid-stream by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/58647
+- fix(proxy): size Cohere embed images the way Cohere, Bedrock and Azure AI bill them in the TPM estimate, and fix Azure AI image embeds by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/58666
+- fix(aiohttp_openai): forward the provider's usage on non-streaming chat completions by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58661
+- fix(ollama_chat): raise the error Ollama sends in a stream chunk instead of a KeyError by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58670
+- fix(router): read the shared provider budget window once Redis is attached to the router by @kerry-berri in https://github.com/BerriAI/litellm/pull/58621
+- fix(ui): render dict fallback entries on the router settings page by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58667
+- fix(vertex_ai): send audio in a video container as audio to Gemini transcription by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58652
+- fix(cost): price Replicate runtime read from created and ended timestamps in seconds by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58649
+- fix(alerting): show the key and team alias in hanging request Slack alerts by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58674
+- fix(caching): report the provider budget reset time without Redis instead of a date 57 years ahead by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58662
+- fix(websearch_interception): stop forcing a tool call on the /v1/messages call that reads the search results by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58672
+- fix(sqs): strip base64 files from a copy so other callbacks keep attachments by @yucheng-berri in https://github.com/BerriAI/litellm/pull/58184
+- fix(cost): apply configured discounts and margins to image and video costs by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58655
+- fix(proxy): let non-admins resend a key's stored permissions on /key/update by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58668
+- fix(ui): stop the content filter Blocked topics subtitle from claiming semantic analysis by @yucheng-berri in https://github.com/BerriAI/litellm/pull/58683
+- fix(proxy): return 401 instead of 500 for malformed Basic auth on the Langfuse pass-through by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58651
+- feat(cost-map): point vertex_ai/nano-banana-latest at Gemini Nano Banana 3 and add Vertex Gemini Transcribe 1 by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/58684
+- fix(sambanova): keep user content lists of text and images by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58664
+- fix(proxy): alert on a zero virtual-key soft budget by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58678
+- fix(prometheus): serve /metrics without a trailing-slash redirect by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58660
+- fix(accounting)!: use the spend queues for ordinary requests unless use_spend_logs_ledger is true by @kerry-berri in https://github.com/BerriAI/litellm/pull/58604
+- fix(ui): show the server's reason when adding a team member fails by @yucheng-berri in https://github.com/BerriAI/litellm/pull/58685
+- fix(anthropic): drop whitespace-only system messages instead of failing with a 400 by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58675
+- fix(proxy): return 401 for auth failures when prisma is not installed by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58653
+- fix(proxy): clear the stored blocked flag on customer unblock by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58671
+- fix(proxy): report unknown audit_log_callbacks names at startup by @yucheng-berri in https://github.com/BerriAI/litellm/pull/58690
+- feat(otel): add litellm.used_client_oauth_token to OTel v2 generation spans by @yucheng-berri in https://github.com/BerriAI/litellm/pull/58688
+- feat(ui): opt-in Agent Hub and MCP Hub on the public AI Hub by @tin-berri in https://github.com/BerriAI/litellm/pull/58603
+- fix(langfuse): keep langfuse_tags header tags on the trace and across router retries by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58673
+- fix(retries): keep litellm.num_retries after a failed call by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58657
+- fix(proxy): clear per-model budget limits on /budget/update when sent as null by @kenneth-berri in https://github.com/BerriAI/litellm/pull/58659
+- fix(openai): map moderation_blocked image rejections to ContentPolicyViolationError by @jesus-berri in https://github.com/BerriAI/litellm/pull/54280
+- refactor(router): remove the unused ResponsesApiDeploymentCheck module by @mateo-berri in https://github.com/BerriAI/litellm/pull/58705
+- refactor(enterprise): remove the unused enterprise copy of the Aporia guardrail by @mateo-berri in https://github.com/BerriAI/litellm/pull/58707
+- refactor(grayswan): remove the test-only legacy response processor by @mateo-berri in https://github.com/BerriAI/litellm/pull/58713
+- refactor(ovhcloud): remove unused streaming handler by @mateo-berri in https://github.com/BerriAI/litellm/pull/58715
+- refactor(guardrails): delete stale guardrail_hooks/custom_guardrail.py copy by @mateo-berri in https://github.com/BerriAI/litellm/pull/58712
+- test(proxy): remove dead parallel request limiter v3 rust test helpers by @mateo-berri in https://github.com/BerriAI/litellm/pull/58708
+- test: remove unused tests/_live_test_helpers.py by @mateo-berri in https://github.com/BerriAI/litellm/pull/58717
+- refactor(enterprise): remove unmounted vector store router by @mateo-berri in https://github.com/BerriAI/litellm/pull/58710
+- refactor(skills): remove unused CodeExecutionHandler duplicate of the skills hook loop by @mateo-berri in https://github.com/BerriAI/litellm/pull/58716
+- refactor(proxy): drop unused private alias re-exports from proxy_server by @mateo-berri in https://github.com/BerriAI/litellm/pull/58714
+- refactor(mcp): remove unused tool-call server resolver without IP filtering by @mateo-berri in https://github.com/BerriAI/litellm/pull/58706
+- refactor(proxy): remove unmounted config_management_endpoints stub router by @mateo-berri in https://github.com/BerriAI/litellm/pull/58704
+- fix(ci): regenerate dashboard API types for the customer unblock response by @kerry-berri in https://github.com/BerriAI/litellm/pull/58699
+- refactor(mcp)!: remove public_mcp_hub_strict_whitelist legacy hub mode by @mateo-berri in https://github.com/BerriAI/litellm/pull/58719
+- feat(alerting): make the model deprecation alert repeat interval configurable by @yucheng-berri in https://github.com/BerriAI/litellm/pull/58689
+- fix(cost): bill token-priced rerank models on reported input tokens by @kerry-berri in https://github.com/BerriAI/litellm/pull/58592
+- fix(ui): keep the Logs page up when a guardrail's match details are redacted by @kerry-berri in https://github.com/BerriAI/litellm/pull/58721
+- fix(redis): leave a cluster url's password out of password_refresh by @yucheng-berri in https://github.com/BerriAI/litellm/pull/58614
+- fix(fal_ai): bill Mirelo SFX spend for every sample by @kerry-berri in https://github.com/BerriAI/litellm/pull/58515
+- fix(cost-map): add the 2026-12-18 removal date to 32 together_ai rows by @devin-ai-integration[bot] in https://github.com/BerriAI/litellm/pull/58735
+- fix(proxy): check URL-bound models against key and JWT allowed model lists by @shrey-berri in https://github.com/BerriAI/litellm/pull/57188
+- fix(messages): abort detached stream immediately when drain cap is exhausted by @alex-berriai in https://github.com/BerriAI/litellm/pull/58209
+- fix(auto_router): fall back to default model when cold-start route layer build fails by @satyalyadav in https://github.com/BerriAI/litellm/pull/57992
+- docs(proxy): use dummy emails and keys in API docstring examples by @asmaa-berriai in https://github.com/BerriAI/litellm/pull/55756
+- fix(proxy): allow teams under an org to use concrete models from the org's model access groups by @asmaa-berriai in https://github.com/BerriAI/litellm/pull/58771
+- … truncated upstream notes ([full notes](https://github.com/BerriAI/litellm/releases/tag/v1.116.0))
 ## 1.115.1
 
 - Update upstream from `1.115.0` to `1.115.1` ([compare](https://github.com/BerriAI/litellm/compare/v1.115.0...v1.115.1))
