@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.102.1
+
+- Update upstream from `v3.102.0` to `v3.102.1` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.102.0...v3.102.1))
+- Upstream v3.102.1 ([notes](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.102.1))
+- Nix: `git` comes with the package** (#886, thanks @Cyberboss). On NixOS the service could not find `git`, so force-push protection failed with "Pre-sync snapshot failed: Executable not found in $PATH" and mirroring to GitHub or GitLab did not work. `nix run` and `nix profile install` no longer need `git` on the machine either. Docker is not affected.
 ## 3.102.0
 
 - Update upstream from `v3.99.4` to `v3.102.0` ([compare](https://github.com/RayLabsHQ/gitea-mirror/compare/v3.99.4...v3.102.0))
